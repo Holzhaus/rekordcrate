@@ -1,0 +1,8 @@
+# Only what the image build needs is sent to the builder.
+*
+!Cargo.toml
+!Cargo.lock
+!build.rs
+!src/
+# Templates that build.rs includes at compile time.
+!tests/*.rs.in

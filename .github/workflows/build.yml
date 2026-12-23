@@ -47,21 +47,15 @@ jobs:
             - name: Generate Documentation
               run: cargo doc --no-deps --locked --no-default-features --features "${CRATE_FEATURES}"
 
-    publish:
+    # The matrix jobs are named after the features, so only this job can be a required status check.
+    result:
+        name: Build and test
         needs: build
+        if: always()
         runs-on: ubuntu-latest
-        permissions:
-            id-token: write # Required for OIDC token exchange
-        if: startsWith(github.ref, 'refs/tags/')
+        permissions: {}
         steps:
-            - name: Check out repository
-              uses: actions/checkout@v7
-              with:
-                  persist-credentials: false
-            - name: Authenticate with registry
-              id: auth
-              uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9
-            - name: Publish Package
-              run: cargo publish --locked
+            - name: Check that all feature combinations succeeded
+              run: test "${RESULT}" = success
               env:
-                  CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+                  RESULT: ${{ needs.build.result }}

@@ -1,0 +1,26 @@
+# release-plz proposes the next version and changelog in a pull request, and tags it once merged.
+# .github/workflows/release.yml publishes what is tagged.
+
+[workspace]
+# Take the last version from the git tags, and leave publishing to release.yml.
+git_only = true
+git_release_enable = false
+# Only tag when a release pull request is merged, not whenever the version changes.
+release_always = false
+# Changes to docs or CI alone are not worth a release. Dependency updates are, because the image
+# and `cargo install --locked` only get security fixes with a release.
+release_commits = "^(feat|fix|perf|refactor|revert|build\\(deps\\))[(!:]?"
+pr_name = "chore(release): Release v{{ version }}"
+
+[changelog]
+sort_commits = "oldest"
+commit_parsers = [
+  { message = "^(build|fix|chore)\\(deps\\)", group = "Dependencies" },
+  { message = "^feat", group = "Features" },
+  { message = "^fix", group = "Bug Fixes" },
+  { message = "^docs", group = "Documentation" },
+  { message = "^perf", group = "Performance" },
+  { message = "^(refactor|revert)", group = "Refactor" },
+  { message = "^test", group = "Testing" },
+  { message = "^.*", skip = true },
+]
