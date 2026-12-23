@@ -63,6 +63,15 @@ Here's a non-exhaustive list that helps picking the correct scope.
   | `pre-commit`   | The pre-commit hooks configuration, usually used with type `ci`
 
 
+## Releases
+
+[release-plz](https://release-plz.dev) keeps a pull request open with the next version and its changelog, based on the commit messages since the last release.
+To release, review that pull request, edit `CHANGELOG.md` in it if needed, and merge it with a merge commit.
+The version is then tagged, the crate is published to crates.io using [trusted publishing](https://crates.io/docs/trusted-publishing), and the container image and the GitHub release are created.
+
+Do not edit `CHANGELOG.md` in other pull requests.
+
+
 ## Test Data for Reverse-Engineered Features
 
 There is no official documentation of the file formats, so reviewers cannot check a newly reverse-engineered field, value or structure against a specification.

@@ -1,0 +1,72 @@
+---
+name: Release
+
+on:
+    push:
+        tags: [v*]
+
+permissions: {}
+
+jobs:
+    crate:
+        name: Publish to crates.io
+        runs-on: ubuntu-latest
+        # crates.io only accepts this repository, workflow file name and environment.
+        environment: release
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Check that the tag matches the crate version
+              run: |
+                  set -euo pipefail
+                  version=$(cargo metadata --locked --no-deps --format-version 1 | jq -r '.packages[0].version')
+                  if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+                      echo "::error::Tag $GITHUB_REF_NAME does not match version $version in Cargo.toml"
+                      exit 1
+                  fi
+
+            # Builds the packaged crate before there is a token, so that no build script can read it.
+            - run: cargo package --locked
+
+            - id: auth
+              uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9  # v1.0.6
+
+            - run: cargo publish --locked --no-verify
+              env:
+                  CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+    github-release:
+        name: Create GitHub release
+        needs: crate
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Create the release from the changelog
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  set -euo pipefail
+                  version=${GITHUB_REF_NAME#v}
+                  notes=$(awk -v heading="## [$version]" '
+                      index($0, "## [") == 1 { found = index($0, heading) == 1; next }
+                      found' CHANGELOG.md)
+                  if [ -z "$notes" ]; then
+                      echo "::error::CHANGELOG.md has no section for $version"
+                      exit 1
+                  fi
+                  options=()
+                  if [[ "$version" == *-* ]]; then
+                      options+=(--prerelease)
+                  fi
+                  gh release create "$GITHUB_REF_NAME" --verify-tag --title "rekordcrate $version" \
+                      --notes "$notes" "${options[@]}"
