@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Semantic commits match the commit conventions in CONTRIBUTING.md.",
+    "minimumReleaseAge gives the ecosystem time to notice broken or malicious releases; registries without release dates are proposed without waiting instead of being held back forever.",
+    "Security fixes are merged as soon as CI passes.",
+    "minimumReleaseAgePackageManagerSync makes cargo apply minimumReleaseAge to indirect dependencies too, which only lock file maintenance updates."
+  ],
+  "extends": ["config:best-practices"],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "build",
+  "semanticCommitScope": "deps",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgePackageManagerSync": true,
+  "lockFileMaintenance": {
+    "automerge": true
+  },
+  "vulnerabilityAlerts": {
+    "automerge": true
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Rust toolchain pinned in rust-toolchain.toml, looked up as the tags of the Rust image so that it matches the build image in the Dockerfile",
+      "managerFilePatterns": ["/(^|/)rust-toolchain\\.toml$/"],
+      "matchStrings": ["channel\\s*=\\s*\"(?<currentValue>\\d+\\.\\d+(?:\\.\\d+)?)\""],
+      "depNameTemplate": "rust",
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Merge low-risk updates once CI passes",
+      "matchUpdateTypes": ["pin", "pinDigest", "digest", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Update the Rust toolchain and the Rust build image together",
+      "matchDepNames": ["/^(docker\\.io/library/)?rust$/"],
+      "groupName": "Rust"
+    }
+  ]
+}

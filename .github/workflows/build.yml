@@ -46,3 +46,16 @@ jobs:
               run: cargo bench --locked --no-default-features --features "${CRATE_FEATURES}"
             - name: Generate Documentation
               run: cargo doc --no-deps --locked --no-default-features --features "${CRATE_FEATURES}"
+
+    # The matrix jobs are named after the features, so only this job can be a required status check.
+    result:
+        name: Build and test
+        needs: build
+        if: always()
+        runs-on: ubuntu-latest
+        permissions: {}
+        steps:
+            - name: Check that all feature combinations succeeded
+              run: test "${RESULT}" = success
+              env:
+                  RESULT: ${{ needs.build.result }}
