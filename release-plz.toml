@@ -9,7 +9,7 @@ git_release_enable = false
 release_always = false
 # Changes to docs or CI alone are not worth a release. Dependency updates are, because the image
 # and `cargo install --locked` only get security fixes with a release.
-release_commits = "^(feat|fix|perf|refactor|revert|build\\(deps\\))[(!:]?"
+release_commits = "^(feat|fix|perf|refactor|revert|(build|chore)\\(deps\\))[(!:]?"
 pr_name = "chore(release): Release v{{ version }}"
 
 [changelog]
