@@ -33,6 +33,15 @@ files in the `PIONEER` directory):
 
 Information about additional commands can be accessed using the `--help` flag.
 
+### Container Image
+
+The command line tool is also available as a container image. Mount the files to inspect at `/data`:
+
+    $ docker run --rm -v "$PWD:/data:ro" ghcr.io/holzhaus/rekordcrate:main dump-pdb PIONEER/rekordbox/export.pdb
+
+The container runs as an unprivileged user. If it cannot read your files, or if you want to export
+playlists to a mounted directory, add `--user "$(id -u):$(id -g)"` (and drop `:ro` for the latter).
+
 ## FAQ
 
 ### Is this software affiliated with Pioneer Corp. or its related companies?
