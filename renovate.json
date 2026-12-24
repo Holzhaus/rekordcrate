@@ -19,6 +19,10 @@
   "vulnerabilityAlerts": {
     "automerge": true
   },
+  "rust-toolchain": {
+    "description": "Replaced by the custom manager below, because both would update the same line",
+    "enabled": false
+  },
   "customManagers": [
     {
       "customType": "regex",
@@ -26,7 +30,8 @@
       "managerFilePatterns": ["/(^|/)rust-toolchain\\.toml$/"],
       "matchStrings": ["channel\\s*=\\s*\"(?<currentValue>\\d+\\.\\d+(?:\\.\\d+)?)\""],
       "depNameTemplate": "rust",
-      "datasourceTemplate": "docker"
+      "datasourceTemplate": "docker",
+      "extractVersionTemplate": "^(?<version>\\d+\\.\\d+(?:\\.\\d+)?)-slim-trixie$"
     }
   ],
   "packageRules": [
