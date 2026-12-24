@@ -58,4 +58,6 @@ jobs:
               with:
                   command: release-pr
               env:
+                  # cargo-semver-checks may need a newer version than the one in rust-toolchain.toml.
+                  RUSTUP_TOOLCHAIN: stable
                   GITHUB_TOKEN: ${{ steps.token.outputs.token }}
