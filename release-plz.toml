@@ -9,13 +9,16 @@ git_release_enable = false
 release_always = false
 # Changes to docs or CI alone are not worth a release. Dependency updates are, because the image
 # and `cargo install --locked` only get security fixes with a release.
-release_commits = "^(feat|fix|perf|refactor|revert|(build|chore)\\(deps\\))[(!:]?"
+# release-plz ignores commits that only touch Cargo.lock. If there are no others, it adds a commit
+# "chore: update Cargo.lock dependencies" of its own instead, which has to match here as well.
+release_commits = "^((feat|fix|perf|refactor|revert|(build|chore)\\(deps\\))[(!:]?|chore: update Cargo\\.(lock|toml) dependencies)"
 pr_name = "chore(release): Release v{{ version }}"
 
 [changelog]
 sort_commits = "oldest"
 commit_parsers = [
   { message = "^(build|fix|chore)\\(deps\\)", group = "Dependencies" },
+  { message = "^chore: update Cargo\\.(lock|toml) dependencies", group = "Dependencies" },
   { message = "^feat", group = "Features" },
   { message = "^fix", group = "Bug Fixes" },
   { message = "^docs", group = "Documentation" },
