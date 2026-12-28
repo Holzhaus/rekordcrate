@@ -20,14 +20,14 @@ repos:
           - id: trailing-whitespace
             exclude: .tsv$
     - repo: https://github.com/codespell-project/codespell
-      rev: 63c8f8312b7559622c0d82815639671ae42132ac  # frozen: v2.4.1
+      rev: 57b21406f092110c18776e39b0bda50d37c945c8  # frozen: v2.4.3
       hooks:
           - id: codespell
             args: [--ignore-words=.codespellignore]
             # We cannot fix spelling errors in past commit message without force-push.
             exclude: ^(CHANGELOG\.md|data/.*)$
-    - repo: https://github.com/psf/black
-      rev: af0ba72a73598c76189d6dd1b21d8532255d5942  # frozen: 25.9.0
+    - repo: https://github.com/psf/black-pre-commit-mirror
+      rev: 0982bca89b7560234c1b1ff8f3144ef4165c232c  # frozen: 26.12.0
       hooks:
           - id: black
     - repo: https://github.com/jumanjihouse/pre-commit-hook-yamlfmt
@@ -35,11 +35,11 @@ repos:
       hooks:
           - id: yamlfmt
     - repo: https://github.com/gitleaks/gitleaks
-      rev: 39fdb480a06768cc41a84ef86959c07ff33091c4  # frozen: v8.28.0
+      rev: 2ca41cc1372d1e939a6a879f18cdc19fc1cac1ce  # frozen: v8.30.0
       hooks:
           - id: gitleaks
     - repo: https://github.com/woodruffw/zizmor-pre-commit
-      rev: 122d24ec728f140b38330ae8b04e3c5fe8b774c5  # frozen: v1.15.2
+      rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
       hooks:
           - id: zizmor
     - repo: https://github.com/doublify/pre-commit-rust
