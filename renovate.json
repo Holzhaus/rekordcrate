@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
-    "Semantic commits match the commit conventions in CONTRIBUTING.md.",
+    "Semantic commits match the commit conventions in CONTRIBUTING.md. Dev-dependency updates are chore(dev-deps), which release-plz.toml relies on.",
     "minimumReleaseAge gives the ecosystem time to notice broken or malicious releases; registries without release dates are proposed without waiting instead of being held back forever.",
     "Security fixes are merged as soon as CI passes.",
     "minimumReleaseAgePackageManagerSync makes cargo apply minimumReleaseAge to indirect dependencies too, which only lock file maintenance updates."
@@ -35,6 +35,13 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Dev-dependencies are not worth a release",
+      "matchManagers": ["cargo"],
+      "matchDepTypes": ["dev-dependencies"],
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "dev-deps"
+    },
     {
       "description": "Merge low-risk updates once CI passes",
       "matchUpdateTypes": ["pin", "pinDigest", "digest", "patch"],
