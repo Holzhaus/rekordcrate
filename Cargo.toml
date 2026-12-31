@@ -9,6 +9,7 @@ license = "MPL-2.0"
 keywords = ["rekordbox", "dj", "export", "database", "parser"]
 categories = ["parser-implementations"]
 edition = "2021"
+rust-version = "1.95"
 exclude = [".*", "/AGENTS.md", "/CONTRIBUTING.md", "/Dockerfile", "/rust-toolchain.toml", "/release-plz.toml", "/renovate.json"]
 
 [dependencies]
