@@ -41,6 +41,8 @@ use std::io::{Read, Seek, Write};
 /// corrupt header cannot make us allocate gigabytes of memory.
 const MAX_PAGES_PAST_END: u64 = 0x1_0000;
 
+/// Assumes that the database starts at the beginning of the stream and spans all of it. The current
+/// reader position does not matter, because the pages are only loaded later.
 #[binrw::parser(reader)]
 fn parse_pages(next_unused_page: PageIndex, page_size: u32) -> BinResult<Vec<LazyPage>> {
     let pos = reader.stream_position()?;
