@@ -37,6 +37,25 @@ use binrw::{binrw, io::SeekFrom, BinRead, BinResult, BinWrite, Endian};
 use fallible_iterator::{FallibleIterator, IteratorExt};
 use std::io::{Read, Seek, Write};
 
+/// Real exports declare a few more pages than the file contains. This limits how many, so that a
+/// corrupt header cannot make us allocate gigabytes of memory.
+const MAX_PAGES_PAST_END: u64 = 0x1_0000;
+
+#[binrw::parser(reader)]
+fn parse_pages(next_unused_page: PageIndex, page_size: u32) -> BinResult<Vec<LazyPage>> {
+    let pos = reader.stream_position()?;
+    let file_pages = reader.seek(SeekFrom::End(0))? / u64::from(page_size);
+    reader.seek(SeekFrom::Start(pos))?;
+    let num_pages = next_unused_page.0.saturating_sub(1);
+    if u64::from(num_pages) > file_pages + MAX_PAGES_PAST_END {
+        return Err(binrw::Error::AssertFail {
+            pos,
+            message: format!("page count {num_pages} is too large for the file size"),
+        });
+    }
+    Ok(vec![LazyPage::NotLoaded; num_pages as usize])
+}
+
 /// A lazily loaded PDB database.
 #[binrw]
 #[brw(little)]
@@ -48,7 +67,7 @@ struct LazyDatabase {
     #[bw(pad_size_to = header.page_size as usize)]
     header: Header,
     /// The pages of the database, initially not loaded.
-    #[br(calc = vec![LazyPage::NotLoaded; header.next_unused_page.0.saturating_sub(1) as usize])]
+    #[br(parse_with = parse_pages, args(header.next_unused_page, header.page_size))]
     #[bw(args(header.page_size))]
     pages: Vec<LazyPage>,
 }
