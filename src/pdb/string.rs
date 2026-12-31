@@ -307,6 +307,15 @@ mod test {
     use crate::util::testing::test_roundtrip;
 
     #[test]
+    fn corrupt_string_lengths_are_errors() {
+        use binrw::{io::Cursor, BinRead};
+        // A short string without room for its own header, and a long one with a length below 4.
+        for bytes in [&[0x1][..], &[0x40, 0x2, 0x0, 0x0]] {
+            assert!(DeviceSQLString::read_le(&mut Cursor::new(bytes)).is_err());
+        }
+    }
+
+    #[test]
     fn default_string() -> Result<(), StringError> {
         test_roundtrip(&[0x3], DeviceSQLString::default());
         Ok(())
