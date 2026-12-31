@@ -200,9 +200,11 @@ impl<R: Read + Seek> Database<R> {
                     .into_fallible()
                     .map_err(|_: core::convert::Infallible| unreachable!()))
             })
-            // The parsed row type is determined from the page type, so if we find an unexpected
-            // variant then there is a code bug (not simply a corrupt DB).
-            .map(|row| Ok(row.as_variant_mut().expect("unexpected row type"))))
+            // A corrupt table can link to pages of another type.
+            .map(|row| {
+                row.as_variant_mut()
+                    .ok_or(RekordcrateError::IntegrityError("unexpected row type"))
+            }))
     }
 
     /// Returns a reference to the underlying IO.
@@ -543,6 +545,20 @@ mod test {
     fn page_index_zero_is_an_error() {
         let mut db = open_test_db_rw();
         assert!(db.load_page(PageIndex(0)).is_err());
+    }
+
+    #[test]
+    fn page_of_another_type_is_an_error() {
+        let mut db = open_test_db_rw();
+        // Let the tracks table point to the pages of the artists table.
+        let tables = &mut db.content.header.tables;
+        let artists = PageType::Plain(PlainPageType::Artists);
+        let artists = tables.iter().find(|t| t.page_type == artists).unwrap();
+        let (first_page, last_page) = (artists.first_page, artists.last_page);
+        let tracks = PageType::Plain(PlainPageType::Tracks);
+        let tracks = tables.iter_mut().find(|t| t.page_type == tracks).unwrap();
+        (tracks.first_page, tracks.last_page) = (first_page, last_page);
+        assert!(db.iter_rows::<Track>().unwrap().count().is_err());
     }
 
     fn open_test_db_rw() -> Database<Cursor<Vec<u8>>> {
