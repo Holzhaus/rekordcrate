@@ -234,7 +234,7 @@ enum DeviceSQLStringImpl {
         // first byte (`header` here, `flags` in Long). If its set, the
         // string being parsed is a of the ShortASCII kind, if its not, its
         // the Long form.
-        #[br(temp, assert(header & 0b1 == 1))]
+        #[br(temp, assert(header & 0b1 == 1 && header >> 1 > 0))]
         #[bw(calc = (((content.len() + 1) << 1) | 1) as u8)]
         header: u8,
 
@@ -248,7 +248,7 @@ enum DeviceSQLStringImpl {
         #[bw(calc = content.flags())]
         flags: u8,
 
-        #[br(temp)]
+        #[br(temp, assert(length >= 4))]
         #[bw(calc = content.byte_count().unwrap() + 4)]
         length: u16,
 
@@ -305,6 +305,15 @@ impl Default for DeviceSQLString {
 mod test {
     use super::*;
     use crate::util::testing::test_roundtrip;
+
+    #[test]
+    fn corrupt_string_lengths_are_errors() {
+        use binrw::{io::Cursor, BinRead};
+        // A short string without room for its own header, and a long one with a length below 4.
+        for bytes in [&[0x1][..], &[0x40, 0x2, 0x0, 0x0]] {
+            assert!(DeviceSQLString::read_le(&mut Cursor::new(bytes)).is_err());
+        }
+    }
 
     #[test]
     fn default_string() -> Result<(), StringError> {
