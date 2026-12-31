@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/github/license/Holzhaus/rekordcrate)](https://github.com/Holzhaus/rekordcrate/blob/main/COPYING)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/Holzhaus/rekordcrate/build.yml?branch=main)](https://github.com/Holzhaus/rekordcrate/actions?query=branch%3Amain)
 
-*rekordcrate* is library to parse device exports for the CDJ/XDJ series players
+*rekordcrate* is a library to parse device exports for the CDJ/XDJ series players
 (usually exported from the Pioneer Rekordbox DJ software), written in Rust.
 
 **Note:** This library is currently still under heavy development and might
@@ -18,7 +18,7 @@ By default, it will output `Debug` trait output. Pass `--format json` (or `-f js
 
 To inspect database exports (i.e. `PIONEER/rekordbox/export.pdb` files):
 
-    $ cargo run -- dump-pdb data/complete_export/demo-tracks/PIONEER/rekordbox/export.pdb
+    $ cargo run -- dump-pdb data/complete_export/demo_tracks/PIONEER/rekordbox/export.pdb
 
 Analysis files (`.DAT`, `.EXT` and `.2EX` files in the `PIONEER/USBANLZ`
 directory) can also be viewed:
@@ -48,7 +48,7 @@ playlists to a mounted directory, add `--user "$(id -u):$(id -g)"` (and drop `:r
 
 No, this library has been written independently.
 
-### Is the official documentation on the file format?
+### Is there any official documentation on the file format?
 
 There isn't any official documentation publicly available, but [James
 Elliott](https://github.com/brunchboy), [Henry
