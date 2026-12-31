@@ -598,6 +598,13 @@ mod test {
         assert!(open_patched(12, u32::MAX).is_err());
     }
 
+    #[test]
+    fn overfull_index_page_is_an_error() {
+        // The entry count of the first index page: page 1, page header, 24 bytes into its header.
+        let mut db = open_patched(4096 + 32 + 24, 0xFFFF).unwrap();
+        assert!(db.load_page(PageIndex(1)).is_err());
+    }
+
     fn open_test_db_rw() -> Database<Cursor<Vec<u8>>> {
         let bytes = include_bytes!("../../data/pdb/num_rows/export.pdb");
         Database::open(Cursor::new(bytes.to_vec()), DatabaseType::Plain).unwrap()
