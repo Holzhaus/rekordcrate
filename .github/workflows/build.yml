@@ -13,12 +13,12 @@ jobs:
             feature-combinations: ${{ steps.cargo-toml-features.outputs.feature-combinations }}
         steps:
             - name: Check out repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
               with:
                   persist-credentials: false
             - name: Determine Cargo Features
               id: cargo-toml-features
-              uses: Holzhaus/cargo-toml-features-action@3afa751aae4071b2d1ca1c5fa42528a351c995f4 # v0.1.0
+              uses: Holzhaus/cargo-toml-features-action@f750134677f5fdb8e785d4ea0ebf6f8df1c74888  # v1.0.0
 
     build:
         needs: cargo-toml-features
@@ -32,7 +32,7 @@ jobs:
             CRATE_FEATURES: ${{ join(matrix.features, ',') }}
         steps:
             - name: Check out repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
               with:
                   persist-credentials: false
             - name: Print Rust version
