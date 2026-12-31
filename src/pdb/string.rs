@@ -239,7 +239,7 @@ enum DeviceSQLStringImpl {
         header: u8,
 
         #[br(count = usize::from(header >> 1) - 1)]
-        #[br(assert(std::str::from_utf8(&content).is_ok(), "string is not valid UTF-8"))]
+        #[br(assert(content.is_ascii(), "string is not valid ASCII"))]
         content: Vec<u8>,
     },
     /// Regular long form strings, containing possibly different encodings
@@ -273,7 +273,7 @@ enum LongBody {
     #[br(pre_assert(flags == 0x40))]
     Ascii(
         #[br(count = usize::from(len))]
-        #[br(assert(std::str::from_utf8(&self_0).is_ok(), "string is not valid UTF-8"))]
+        #[br(assert(self_0.is_ascii(), "string is not valid ASCII"))]
         Vec<u8>,
     ),
     #[br(pre_assert(flags == 0x90))]
@@ -321,9 +321,15 @@ mod test {
     }
 
     #[test]
-    fn invalid_utf8_is_an_error() {
+    fn non_ascii_is_an_error() {
         use binrw::{io::Cursor, BinRead};
-        for bytes in [&[0x5, 0xff][..], &[0x40, 0x5, 0x0, 0x0, 0xff]] {
+        for bytes in [
+            &[0x5, 0xff][..],
+            &[0x40, 0x5, 0x0, 0x0, 0xff],
+            // Valid UTF-8, but not ASCII ("é")
+            &[0x7, 0xc3, 0xa9],
+            &[0x40, 0x6, 0x0, 0x0, 0xc3, 0xa9],
+        ] {
             assert!(DeviceSQLString::read_le(&mut Cursor::new(bytes)).is_err());
         }
     }
