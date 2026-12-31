@@ -1367,6 +1367,19 @@ mod tests {
     }
 
     #[test]
+    fn corrupt_section_sizes_are_errors() {
+        let huge = u32::MAX;
+        for bytes in [
+            section(b"PMAI", 4, 12, &[]),
+            section(b"PMAI", 12, 4, &[]),
+            section(b"PMAI", huge, huge, &[]),
+            file_with(&section(b"XXXX", 12, huge, &[])),
+        ] {
+            assert!(ANLZ::read(&mut Cursor::new(bytes)).is_err());
+        }
+    }
+
+    #[test]
     fn extended_cue_empty_comment_roundtrip() {
         // Real ExtendedCue with an empty comment (len_comment=0), extracted
         // from a file provided by @FizzyApple12
