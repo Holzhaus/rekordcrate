@@ -32,6 +32,18 @@ use offset_array::{OffsetArrayContainer, OffsetArrayItems};
 mod test_roundtrip;
 
 #[cfg(test)]
+mod test_corrupt {
+    use super::*;
+
+    #[test]
+    fn index_entry_with_invalid_page_index_is_an_error() {
+        use binrw::io::Cursor;
+        let bytes = 0xFFFF_FFF0u32.to_le_bytes();
+        assert!(IndexEntry::read(&mut Cursor::new(bytes)).is_err());
+    }
+}
+
+#[cfg(test)]
 mod test_modification;
 
 use std::collections::BTreeMap;
