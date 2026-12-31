@@ -239,6 +239,7 @@ enum DeviceSQLStringImpl {
         header: u8,
 
         #[br(count = usize::from(header >> 1) - 1)]
+        #[br(assert(content.is_ascii(), "string is not valid ASCII"))]
         content: Vec<u8>,
     },
     /// Regular long form strings, containing possibly different encodings
@@ -270,7 +271,11 @@ enum LongBody {
     #[br(pre_assert(flags == 0x90))]
     Isrc(#[brw(magic = 0x3u8)] binrw::NullString),
     #[br(pre_assert(flags == 0x40))]
-    Ascii(#[br(count = usize::from(len))] Vec<u8>),
+    Ascii(
+        #[br(count = usize::from(len))]
+        #[br(assert(self_0.is_ascii(), "string is not valid ASCII"))]
+        Vec<u8>,
+    ),
     #[br(pre_assert(flags == 0x90))]
     #[br(pre_assert(len % 2 == 0))]
     Ucs2le(#[br(count = usize::from(len / 2))] Vec<u16>),
@@ -311,6 +316,20 @@ mod test {
         use binrw::{io::Cursor, BinRead};
         // A short string without room for its own header, and a long one with a length below 4.
         for bytes in [&[0x1][..], &[0x40, 0x2, 0x0, 0x0]] {
+            assert!(DeviceSQLString::read_le(&mut Cursor::new(bytes)).is_err());
+        }
+    }
+
+    #[test]
+    fn non_ascii_is_an_error() {
+        use binrw::{io::Cursor, BinRead};
+        for bytes in [
+            &[0x5, 0xff][..],
+            &[0x40, 0x5, 0x0, 0x0, 0xff],
+            // Valid UTF-8, but not ASCII ("é")
+            &[0x7, 0xc3, 0xa9],
+            &[0x40, 0x6, 0x0, 0x0, 0xc3, 0xa9],
+        ] {
             assert!(DeviceSQLString::read_le(&mut Cursor::new(bytes)).is_err());
         }
     }
