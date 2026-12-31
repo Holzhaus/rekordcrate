@@ -316,6 +316,14 @@ mod test {
     }
 
     #[test]
+    fn invalid_utf8_is_an_error() {
+        use binrw::{io::Cursor, BinRead};
+        for bytes in [&[0x5, 0xff][..], &[0x40, 0x5, 0x0, 0x0, 0xff]] {
+            assert!(DeviceSQLString::read_le(&mut Cursor::new(bytes)).is_err());
+        }
+    }
+
+    #[test]
     fn default_string() -> Result<(), StringError> {
         test_roundtrip(&[0x3], DeviceSQLString::default());
         Ok(())
