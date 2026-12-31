@@ -274,7 +274,14 @@ impl Header {
 #[derive(PartialEq, Eq, Clone, Copy)]
 #[cfg_attr(feature = "json", derive(Serialize))]
 #[brw(little)]
-pub struct IndexEntry(u32);
+pub struct IndexEntry(
+    // The page index of empty entries is out of range on purpose.
+    #[br(assert(
+        self_0 == IndexEntry::empty().0 || PageIndex::try_from(self_0 >> 3).is_ok(),
+        "invalid page index in index entry"
+    ))]
+    u32,
+);
 
 impl IndexEntry {
     /// Size of the index entry in bytes.
