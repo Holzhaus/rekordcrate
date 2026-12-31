@@ -1341,6 +1341,12 @@ mod tests {
     use std::io::Cursor;
 
     #[test]
+    fn overlong_wide_string_is_an_error() {
+        let mut reader = Cursor::new(u32::MAX.to_be_bytes());
+        assert!(LenPrefixedWideString::read_be(&mut reader).is_err());
+    }
+
+    #[test]
     fn extended_cue_empty_comment_roundtrip() {
         // Real ExtendedCue with an empty comment (len_comment=0), extracted
         // from a file provided by @FizzyApple12
