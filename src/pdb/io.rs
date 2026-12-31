@@ -561,6 +561,19 @@ mod test {
         assert!(db.iter_rows::<Track>().unwrap().count().is_err());
     }
 
+    const PLAIN_DB: &[u8] = include_bytes!("../../data/pdb/num_rows/export.pdb");
+
+    fn open_patched(offset: usize, value: u32) -> RekordcrateResult<Database<Cursor<Vec<u8>>>> {
+        let mut bytes = PLAIN_DB.to_vec();
+        bytes[offset..offset + 4].copy_from_slice(&value.to_le_bytes());
+        Database::open_non_persistent(Cursor::new(bytes), DatabaseType::Plain)
+    }
+
+    #[test]
+    fn too_small_page_size_is_an_error() {
+        assert!(open_patched(4, 0).is_err());
+    }
+
     fn open_test_db_rw() -> Database<Cursor<Vec<u8>>> {
         let bytes = include_bytes!("../../data/pdb/num_rows/export.pdb");
         Database::open(Cursor::new(bytes.to_vec()), DatabaseType::Plain).unwrap()
