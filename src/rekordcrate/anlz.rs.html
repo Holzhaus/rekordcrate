@@ -995,7 +995,7 @@
 <a href=#995 id=995 data-nosnippet>995</a>    <span class="doccomment">/// Number of entries in this section.
 <a href=#996 id=996 data-nosnippet>996</a>    </span><span class="attr">#[br(temp)]
 <a href=#997 id=997 data-nosnippet>997</a>    #[bw(calc = data.len() <span class="kw">as </span>u32)]
-<a href=#998 id=998 data-nosnippet>998</a>    #[br(assert((len_entry_bytes * len_entries)== header.content_size()))]
+<a href=#998 id=998 data-nosnippet>998</a>    #[br(assert(len_entry_bytes.checked_mul(len_entries) == <span class="prelude-val">Some</span>(header.content_size())))]
 <a href=#999 id=999 data-nosnippet>999</a>    #[cfg_attr(feature = <span class="string">"json"</span>, serde(skip))]
 <a href=#1000 id=1000 data-nosnippet>1000</a>    </span>len_entries: u32,
 <a href=#1001 id=1001 data-nosnippet>1001</a>    <span class="doccomment">/// Unknown field (apparently always `0x00960000`)
@@ -1026,7 +1026,7 @@
 <a href=#1026 id=1026 data-nosnippet>1026</a>    <span class="doccomment">/// Number of entries in this section.
 <a href=#1027 id=1027 data-nosnippet>1027</a>    </span><span class="attr">#[br(temp)]
 <a href=#1028 id=1028 data-nosnippet>1028</a>    #[bw(calc = data.len() <span class="kw">as </span>u32)]
-<a href=#1029 id=1029 data-nosnippet>1029</a>    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+<a href=#1029 id=1029 data-nosnippet>1029</a>    #[br(assert(len_entry_bytes.checked_mul(len_entries) == <span class="prelude-val">Some</span>(header.content_size())))]
 <a href=#1030 id=1030 data-nosnippet>1030</a>    #[cfg_attr(feature = <span class="string">"json"</span>, serde(skip))]
 <a href=#1031 id=1031 data-nosnippet>1031</a>    </span>len_entries: u32,
 <a href=#1032 id=1032 data-nosnippet>1032</a>    <span class="doccomment">/// Unknown field.
@@ -1053,7 +1053,7 @@
 <a href=#1053 id=1053 data-nosnippet>1053</a>    <span class="doccomment">/// Number of entries in this section.
 <a href=#1054 id=1054 data-nosnippet>1054</a>    </span><span class="attr">#[br(temp)]
 <a href=#1055 id=1055 data-nosnippet>1055</a>    #[bw(calc = data.len() <span class="kw">as </span>u32)]
-<a href=#1056 id=1056 data-nosnippet>1056</a>    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+<a href=#1056 id=1056 data-nosnippet>1056</a>    #[br(assert(len_entry_bytes.checked_mul(len_entries) == <span class="prelude-val">Some</span>(header.content_size())))]
 <a href=#1057 id=1057 data-nosnippet>1057</a>    #[cfg_attr(feature = <span class="string">"json"</span>, serde(skip))]
 <a href=#1058 id=1058 data-nosnippet>1058</a>    </span>len_entries: u32,
 <a href=#1059 id=1059 data-nosnippet>1059</a>    <span class="doccomment">/// Unknown field.
@@ -1083,7 +1083,7 @@
 <a href=#1083 id=1083 data-nosnippet>1083</a>    <span class="doccomment">/// Number of entries in this section.
 <a href=#1084 id=1084 data-nosnippet>1084</a>    </span><span class="attr">#[br(temp)]
 <a href=#1085 id=1085 data-nosnippet>1085</a>    #[bw(calc = data.len() <span class="kw">as </span>u32)]
-<a href=#1086 id=1086 data-nosnippet>1086</a>    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+<a href=#1086 id=1086 data-nosnippet>1086</a>    #[br(assert(len_entry_bytes.checked_mul(len_entries) == <span class="prelude-val">Some</span>(header.content_size())))]
 <a href=#1087 id=1087 data-nosnippet>1087</a>    #[cfg_attr(feature = <span class="string">"json"</span>, serde(skip))]
 <a href=#1088 id=1088 data-nosnippet>1088</a>    </span>len_entries: u32,
 <a href=#1089 id=1089 data-nosnippet>1089</a>    <span class="doccomment">/// Waveform preview column data.
@@ -1108,7 +1108,7 @@
 <a href=#1108 id=1108 data-nosnippet>1108</a>    <span class="doccomment">/// Number of entries in this section.
 <a href=#1109 id=1109 data-nosnippet>1109</a>    </span><span class="attr">#[br(temp)]
 <a href=#1110 id=1110 data-nosnippet>1110</a>    #[bw(calc = data.len() <span class="kw">as </span>u32)]
-<a href=#1111 id=1111 data-nosnippet>1111</a>    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+<a href=#1111 id=1111 data-nosnippet>1111</a>    #[br(assert(len_entry_bytes.checked_mul(len_entries) == <span class="prelude-val">Some</span>(header.content_size())))]
 <a href=#1112 id=1112 data-nosnippet>1112</a>    #[cfg_attr(feature = <span class="string">"json"</span>, serde(skip))]
 <a href=#1113 id=1113 data-nosnippet>1113</a>    </span>len_entries: u32,
 <a href=#1114 id=1114 data-nosnippet>1114</a>    <span class="doccomment">/// Unknown field (apparently always `0x00960000`)
@@ -1340,351 +1340,367 @@
 <a href=#1340 id=1340 data-nosnippet>1340</a>    <span class="kw">use </span><span class="kw">crate</span>::util::testing::test_roundtrip;
 <a href=#1341 id=1341 data-nosnippet>1341</a>    <span class="kw">use </span>std::io::Cursor;
 <a href=#1342 id=1342 data-nosnippet>1342</a>
-<a href=#1343 id=1343 data-nosnippet>1343</a>    <span class="attr">#[test]
-<a href=#1344 id=1344 data-nosnippet>1344</a>    </span><span class="kw">fn </span>extended_cue_empty_comment_roundtrip() {
-<a href=#1345 id=1345 data-nosnippet>1345</a>        <span class="comment">// Real ExtendedCue with an empty comment (len_comment=0), extracted
-<a href=#1346 id=1346 data-nosnippet>1346</a>        // from a file provided by @FizzyApple12
-<a href=#1347 id=1347 data-nosnippet>1347</a>        // This would have failed to parse before the fix that replaced
-<a href=#1348 id=1348 data-nosnippet>1348</a>        // NullWideString with LenPrefixedWideString for the `comment` field.
-<a href=#1349 id=1349 data-nosnippet>1349</a>        </span><span class="kw">let </span>raw = [
-<a href=#1350 id=1350 data-nosnippet>1350</a>            <span class="number">0x50</span>, <span class="number">0x43</span>, <span class="number">0x50</span>, <span class="number">0x32</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x10</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x58</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
-<a href=#1351 id=1351 data-nosnippet>1351</a>            <span class="number">0x00</span>, <span class="number">0x04</span>, <span class="number">0x01</span>, <span class="number">0x00</span>, <span class="number">0x03</span>, <span class="number">0xe8</span>, <span class="number">0x00</span>, <span class="number">0x04</span>, <span class="number">0x62</span>, <span class="number">0xf7</span>, <span class="number">0xff</span>, <span class="number">0xff</span>, <span class="number">0xff</span>, <span class="number">0xff</span>,
-<a href=#1352 id=1352 data-nosnippet>1352</a>            <span class="number">0x00</span>, <span class="number">0x01</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
-<a href=#1353 id=1353 data-nosnippet>1353</a>            <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x4d</span>, <span class="number">0x00</span>, <span class="number">0xff</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0xc1</span>, <span class="number">0x70</span>, <span class="number">0x00</span>,
-<a href=#1354 id=1354 data-nosnippet>1354</a>            <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x02</span>, <span class="number">0x30</span>,
-<a href=#1355 id=1355 data-nosnippet>1355</a>            <span class="number">0x77</span>, <span class="number">0x61</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x10</span>, <span class="number">0x00</span>,
-<a href=#1356 id=1356 data-nosnippet>1356</a>            <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
-<a href=#1357 id=1357 data-nosnippet>1357</a>        ];
+<a href=#1343 id=1343 data-nosnippet>1343</a>    <span class="kw">fn </span>section(kind: <span class="kw-2">&amp;</span>[u8; <span class="number">4</span>], size: u32, total_size: u32, rest: <span class="kw-2">&amp;</span>[u8]) -&gt; Vec&lt;u8&gt; {
+<a href=#1344 id=1344 data-nosnippet>1344</a>        [kind, <span class="kw-2">&amp;</span>size.to_be_bytes(), <span class="kw-2">&amp;</span>total_size.to_be_bytes(), rest].concat()
+<a href=#1345 id=1345 data-nosnippet>1345</a>    }
+<a href=#1346 id=1346 data-nosnippet>1346</a>
+<a href=#1347 id=1347 data-nosnippet>1347</a>    <span class="kw">fn </span>file_with(section: <span class="kw-2">&amp;</span>[u8]) -&gt; Vec&lt;u8&gt; {
+<a href=#1348 id=1348 data-nosnippet>1348</a>        <span class="kw">let </span>total_size = <span class="number">12 </span>+ section.len() <span class="kw">as </span>u32;
+<a href=#1349 id=1349 data-nosnippet>1349</a>        <span class="self">self</span>::section(<span class="string">b"PMAI"</span>, <span class="number">12</span>, total_size, section)
+<a href=#1350 id=1350 data-nosnippet>1350</a>    }
+<a href=#1351 id=1351 data-nosnippet>1351</a>
+<a href=#1352 id=1352 data-nosnippet>1352</a>    <span class="attr">#[test]
+<a href=#1353 id=1353 data-nosnippet>1353</a>    </span><span class="kw">fn </span>overflowing_entry_count_is_an_error() {
+<a href=#1354 id=1354 data-nosnippet>1354</a>        <span class="kw">let </span>fields = [<span class="number">6u32</span>, <span class="number">0x4000_0000</span>, <span class="number">0</span>].map(u32::to_be_bytes).concat();
+<a href=#1355 id=1355 data-nosnippet>1355</a>        <span class="kw">let </span>bytes = file_with(<span class="kw-2">&amp;</span>section(<span class="string">b"PWV4"</span>, <span class="number">24</span>, <span class="number">24</span>, <span class="kw-2">&amp;</span>fields));
+<a href=#1356 id=1356 data-nosnippet>1356</a>        <span class="macro">assert!</span>(ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(bytes)).is_err());
+<a href=#1357 id=1357 data-nosnippet>1357</a>    }
 <a href=#1358 id=1358 data-nosnippet>1358</a>
-<a href=#1359 id=1359 data-nosnippet>1359</a>        <span class="kw">let </span>cue = ExtendedCue {
-<a href=#1360 id=1360 data-nosnippet>1360</a>            header: Header {
-<a href=#1361 id=1361 data-nosnippet>1361</a>                kind: ContentKind::ExtendedCue,
-<a href=#1362 id=1362 data-nosnippet>1362</a>                size: <span class="number">16</span>,
-<a href=#1363 id=1363 data-nosnippet>1363</a>                total_size: <span class="number">88</span>,
-<a href=#1364 id=1364 data-nosnippet>1364</a>            },
-<a href=#1365 id=1365 data-nosnippet>1365</a>            hot_cue: <span class="number">4</span>,
-<a href=#1366 id=1366 data-nosnippet>1366</a>            cue_type: CueType::Point,
-<a href=#1367 id=1367 data-nosnippet>1367</a>            unknown1: <span class="number">0</span>,
-<a href=#1368 id=1368 data-nosnippet>1368</a>            unknown2: <span class="number">1000</span>,
-<a href=#1369 id=1369 data-nosnippet>1369</a>            time: <span class="number">287479</span>,
-<a href=#1370 id=1370 data-nosnippet>1370</a>            loop_time: <span class="number">4294967295</span>,
-<a href=#1371 id=1371 data-nosnippet>1371</a>            color: ColorIndex::None,
-<a href=#1372 id=1372 data-nosnippet>1372</a>            unknown3: <span class="number">1</span>,
-<a href=#1373 id=1373 data-nosnippet>1373</a>            unknown4: <span class="number">0</span>,
-<a href=#1374 id=1374 data-nosnippet>1374</a>            unknown5: <span class="number">0</span>,
-<a href=#1375 id=1375 data-nosnippet>1375</a>            loop_numerator: <span class="number">0</span>,
-<a href=#1376 id=1376 data-nosnippet>1376</a>            loop_denominator: <span class="number">0</span>,
-<a href=#1377 id=1377 data-nosnippet>1377</a>            comment: LenPrefixedWideString(String::new()),
-<a href=#1378 id=1378 data-nosnippet>1378</a>            hot_cue_color_index: <span class="number">0</span>,
-<a href=#1379 id=1379 data-nosnippet>1379</a>            hot_cue_color_rgb: (<span class="number">0x4d</span>, <span class="number">0x00</span>, <span class="number">0xff</span>),
-<a href=#1380 id=1380 data-nosnippet>1380</a>            unknown6: <span class="number">0</span>,
-<a href=#1381 id=1381 data-nosnippet>1381</a>            unknown7: <span class="number">0x00c17000</span>,
-<a href=#1382 id=1382 data-nosnippet>1382</a>            unknown8: <span class="number">0</span>,
-<a href=#1383 id=1383 data-nosnippet>1383</a>            unknown9: <span class="number">0</span>,
-<a href=#1384 id=1384 data-nosnippet>1384</a>            unknown10: <span class="number">0</span>,
-<a href=#1385 id=1385 data-nosnippet>1385</a>            trailing: <span class="macro">vec!</span>[
-<a href=#1386 id=1386 data-nosnippet>1386</a>                <span class="number">0x02</span>, <span class="number">0x30</span>, <span class="number">0x77</span>, <span class="number">0x61</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
-<a href=#1387 id=1387 data-nosnippet>1387</a>                <span class="number">0x10</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
-<a href=#1388 id=1388 data-nosnippet>1388</a>            ],
-<a href=#1389 id=1389 data-nosnippet>1389</a>        };
-<a href=#1390 id=1390 data-nosnippet>1390</a>
-<a href=#1391 id=1391 data-nosnippet>1391</a>        test_roundtrip(<span class="kw-2">&amp;</span>raw, cue);
-<a href=#1392 id=1392 data-nosnippet>1392</a>    }
-<a href=#1393 id=1393 data-nosnippet>1393</a>
-<a href=#1394 id=1394 data-nosnippet>1394</a>    <span class="attr">#[test]
-<a href=#1395 id=1395 data-nosnippet>1395</a>    </span><span class="kw">fn </span>waveform_color_calibration_roundtrips() {
-<a href=#1396 id=1396 data-nosnippet>1396</a>        <span class="kw">let </span>header_data = [<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>];
-<a href=#1397 id=1397 data-nosnippet>1397</a>        <span class="kw">let </span>file_header_size = <span class="number">12 </span>+ header_data.len() <span class="kw">as </span>u32;
-<a href=#1398 id=1398 data-nosnippet>1398</a>        <span class="kw">let </span>calibration = Section {
-<a href=#1399 id=1399 data-nosnippet>1399</a>            header: Header {
-<a href=#1400 id=1400 data-nosnippet>1400</a>                kind: ContentKind::Waveform3BandCalibration,
-<a href=#1401 id=1401 data-nosnippet>1401</a>                size: <span class="number">14</span>,
-<a href=#1402 id=1402 data-nosnippet>1402</a>                total_size: <span class="number">20</span>,
-<a href=#1403 id=1403 data-nosnippet>1403</a>            },
-<a href=#1404 id=1404 data-nosnippet>1404</a>            content: Content::Waveform3BandCalibration(Waveform3BandCalibration {
-<a href=#1405 id=1405 data-nosnippet>1405</a>                low_gain: <span class="number">80</span>,
-<a href=#1406 id=1406 data-nosnippet>1406</a>                mid_gain: <span class="number">100</span>,
-<a href=#1407 id=1407 data-nosnippet>1407</a>                high_gain: <span class="number">100</span>,
-<a href=#1408 id=1408 data-nosnippet>1408</a>            }),
-<a href=#1409 id=1409 data-nosnippet>1409</a>        };
-<a href=#1410 id=1410 data-nosnippet>1410</a>        <span class="kw">let </span>anlz = ANLZ {
-<a href=#1411 id=1411 data-nosnippet>1411</a>            header: Header {
-<a href=#1412 id=1412 data-nosnippet>1412</a>                kind: ContentKind::File,
-<a href=#1413 id=1413 data-nosnippet>1413</a>                size: file_header_size,
-<a href=#1414 id=1414 data-nosnippet>1414</a>                total_size: file_header_size + calibration.header.total_size,
-<a href=#1415 id=1415 data-nosnippet>1415</a>            },
-<a href=#1416 id=1416 data-nosnippet>1416</a>            header_data: header_data.to_vec(),
-<a href=#1417 id=1417 data-nosnippet>1417</a>            sections: <span class="macro">vec!</span>[calibration],
-<a href=#1418 id=1418 data-nosnippet>1418</a>        };
-<a href=#1419 id=1419 data-nosnippet>1419</a>
-<a href=#1420 id=1420 data-nosnippet>1420</a>        <span class="kw">let </span><span class="kw-2">mut </span>cursor = Cursor::new(Vec::new());
-<a href=#1421 id=1421 data-nosnippet>1421</a>        anlz.write(<span class="kw-2">&amp;mut </span>cursor).unwrap();
-<a href=#1422 id=1422 data-nosnippet>1422</a>        <span class="kw">let </span>parsed = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(cursor.into_inner())).unwrap();
-<a href=#1423 id=1423 data-nosnippet>1423</a>        <span class="kw">let </span>calibration = parsed
-<a href=#1424 id=1424 data-nosnippet>1424</a>            .sections
-<a href=#1425 id=1425 data-nosnippet>1425</a>            .iter()
-<a href=#1426 id=1426 data-nosnippet>1426</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
-<a href=#1427 id=1427 data-nosnippet>1427</a>                Content::Waveform3BandCalibration(calibration) =&gt; <span class="prelude-val">Some</span>(calibration),
-<a href=#1428 id=1428 data-nosnippet>1428</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#1429 id=1429 data-nosnippet>1429</a>            })
-<a href=#1430 id=1430 data-nosnippet>1430</a>            .unwrap();
-<a href=#1431 id=1431 data-nosnippet>1431</a>        <span class="macro">assert_eq!</span>(
-<a href=#1432 id=1432 data-nosnippet>1432</a>            (
-<a href=#1433 id=1433 data-nosnippet>1433</a>                calibration.low_gain,
-<a href=#1434 id=1434 data-nosnippet>1434</a>                calibration.mid_gain,
-<a href=#1435 id=1435 data-nosnippet>1435</a>                calibration.high_gain
-<a href=#1436 id=1436 data-nosnippet>1436</a>            ),
-<a href=#1437 id=1437 data-nosnippet>1437</a>            (<span class="number">80</span>, <span class="number">100</span>, <span class="number">100</span>)
-<a href=#1438 id=1438 data-nosnippet>1438</a>        );
-<a href=#1439 id=1439 data-nosnippet>1439</a>    }
-<a href=#1440 id=1440 data-nosnippet>1440</a>
-<a href=#1441 id=1441 data-nosnippet>1441</a>    <span class="attr">#[test]
-<a href=#1442 id=1442 data-nosnippet>1442</a>    </span><span class="kw">fn </span>waveform_high_resolution_sections_roundtrip() {
-<a href=#1443 id=1443 data-nosnippet>1443</a>        <span class="kw">let </span>header_data = [<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>];
-<a href=#1444 id=1444 data-nosnippet>1444</a>        <span class="kw">let </span>file_header_size = <span class="number">12 </span>+ header_data.len() <span class="kw">as </span>u32;
-<a href=#1445 id=1445 data-nosnippet>1445</a>        <span class="kw">let </span>preview = Section {
-<a href=#1446 id=1446 data-nosnippet>1446</a>            header: Header {
-<a href=#1447 id=1447 data-nosnippet>1447</a>                kind: ContentKind::Waveform3BandPreview,
-<a href=#1448 id=1448 data-nosnippet>1448</a>                size: <span class="number">20</span>,
-<a href=#1449 id=1449 data-nosnippet>1449</a>                total_size: <span class="number">26</span>,
-<a href=#1450 id=1450 data-nosnippet>1450</a>            },
-<a href=#1451 id=1451 data-nosnippet>1451</a>            content: Content::Waveform3BandPreview(Waveform3BandPreview {
-<a href=#1452 id=1452 data-nosnippet>1452</a>                data: <span class="macro">vec!</span>[
-<a href=#1453 id=1453 data-nosnippet>1453</a>                    Waveform3BandPreviewColumn {
-<a href=#1454 id=1454 data-nosnippet>1454</a>                        energy_bottom_third_freq: <span class="number">0x01</span>,
-<a href=#1455 id=1455 data-nosnippet>1455</a>                        energy_mid_third_freq: <span class="number">0x02</span>,
-<a href=#1456 id=1456 data-nosnippet>1456</a>                        energy_top_third_freq: <span class="number">0x03</span>,
-<a href=#1457 id=1457 data-nosnippet>1457</a>                    },
-<a href=#1458 id=1458 data-nosnippet>1458</a>                    Waveform3BandPreviewColumn {
-<a href=#1459 id=1459 data-nosnippet>1459</a>                        energy_bottom_third_freq: <span class="number">0x10</span>,
-<a href=#1460 id=1460 data-nosnippet>1460</a>                        energy_mid_third_freq: <span class="number">0x20</span>,
-<a href=#1461 id=1461 data-nosnippet>1461</a>                        energy_top_third_freq: <span class="number">0x30</span>,
-<a href=#1462 id=1462 data-nosnippet>1462</a>                    },
-<a href=#1463 id=1463 data-nosnippet>1463</a>                ],
-<a href=#1464 id=1464 data-nosnippet>1464</a>            }),
-<a href=#1465 id=1465 data-nosnippet>1465</a>        };
-<a href=#1466 id=1466 data-nosnippet>1466</a>        <span class="kw">let </span>detail = Section {
-<a href=#1467 id=1467 data-nosnippet>1467</a>            header: Header {
-<a href=#1468 id=1468 data-nosnippet>1468</a>                kind: ContentKind::Waveform3BandDetail,
-<a href=#1469 id=1469 data-nosnippet>1469</a>                size: <span class="number">24</span>,
-<a href=#1470 id=1470 data-nosnippet>1470</a>                total_size: <span class="number">27</span>,
-<a href=#1471 id=1471 data-nosnippet>1471</a>            },
-<a href=#1472 id=1472 data-nosnippet>1472</a>            content: Content::Waveform3BandDetail(Waveform3BandDetail {
-<a href=#1473 id=1473 data-nosnippet>1473</a>                data: <span class="macro">vec!</span>[Waveform3BandDetailColumn {
-<a href=#1474 id=1474 data-nosnippet>1474</a>                    energy_bottom_third_freq: <span class="number">0xaa</span>,
-<a href=#1475 id=1475 data-nosnippet>1475</a>                    energy_mid_third_freq: <span class="number">0xbb</span>,
-<a href=#1476 id=1476 data-nosnippet>1476</a>                    energy_top_third_freq: <span class="number">0xcc</span>,
-<a href=#1477 id=1477 data-nosnippet>1477</a>                }],
-<a href=#1478 id=1478 data-nosnippet>1478</a>            }),
-<a href=#1479 id=1479 data-nosnippet>1479</a>        };
-<a href=#1480 id=1480 data-nosnippet>1480</a>        <span class="kw">let </span>anlz = ANLZ {
-<a href=#1481 id=1481 data-nosnippet>1481</a>            header: Header {
-<a href=#1482 id=1482 data-nosnippet>1482</a>                kind: ContentKind::File,
-<a href=#1483 id=1483 data-nosnippet>1483</a>                size: file_header_size,
-<a href=#1484 id=1484 data-nosnippet>1484</a>                total_size: file_header_size + preview.header.total_size + detail.header.total_size,
-<a href=#1485 id=1485 data-nosnippet>1485</a>            },
-<a href=#1486 id=1486 data-nosnippet>1486</a>            header_data: header_data.to_vec(),
-<a href=#1487 id=1487 data-nosnippet>1487</a>            sections: <span class="macro">vec!</span>[preview, detail],
-<a href=#1488 id=1488 data-nosnippet>1488</a>        };
-<a href=#1489 id=1489 data-nosnippet>1489</a>
-<a href=#1490 id=1490 data-nosnippet>1490</a>        <span class="kw">let </span><span class="kw-2">mut </span>cursor = Cursor::new(Vec::new());
-<a href=#1491 id=1491 data-nosnippet>1491</a>        anlz.write(<span class="kw-2">&amp;mut </span>cursor).unwrap();
-<a href=#1492 id=1492 data-nosnippet>1492</a>        <span class="kw">let </span>parsed = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(cursor.into_inner())).unwrap();
-<a href=#1493 id=1493 data-nosnippet>1493</a>
-<a href=#1494 id=1494 data-nosnippet>1494</a>        <span class="kw">let </span>preview = parsed
-<a href=#1495 id=1495 data-nosnippet>1495</a>            .sections
-<a href=#1496 id=1496 data-nosnippet>1496</a>            .iter()
-<a href=#1497 id=1497 data-nosnippet>1497</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
-<a href=#1498 id=1498 data-nosnippet>1498</a>                Content::Waveform3BandPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
-<a href=#1499 id=1499 data-nosnippet>1499</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#1500 id=1500 data-nosnippet>1500</a>            })
-<a href=#1501 id=1501 data-nosnippet>1501</a>            .unwrap();
-<a href=#1502 id=1502 data-nosnippet>1502</a>        <span class="macro">assert_eq!</span>(
-<a href=#1503 id=1503 data-nosnippet>1503</a>            preview.data,
-<a href=#1504 id=1504 data-nosnippet>1504</a>            <span class="macro">vec!</span>[
-<a href=#1505 id=1505 data-nosnippet>1505</a>                Waveform3BandPreviewColumn {
-<a href=#1506 id=1506 data-nosnippet>1506</a>                    energy_bottom_third_freq: <span class="number">0x01</span>,
-<a href=#1507 id=1507 data-nosnippet>1507</a>                    energy_mid_third_freq: <span class="number">0x02</span>,
-<a href=#1508 id=1508 data-nosnippet>1508</a>                    energy_top_third_freq: <span class="number">0x03</span>,
-<a href=#1509 id=1509 data-nosnippet>1509</a>                },
-<a href=#1510 id=1510 data-nosnippet>1510</a>                Waveform3BandPreviewColumn {
-<a href=#1511 id=1511 data-nosnippet>1511</a>                    energy_bottom_third_freq: <span class="number">0x10</span>,
-<a href=#1512 id=1512 data-nosnippet>1512</a>                    energy_mid_third_freq: <span class="number">0x20</span>,
-<a href=#1513 id=1513 data-nosnippet>1513</a>                    energy_top_third_freq: <span class="number">0x30</span>,
-<a href=#1514 id=1514 data-nosnippet>1514</a>                },
-<a href=#1515 id=1515 data-nosnippet>1515</a>            ]
-<a href=#1516 id=1516 data-nosnippet>1516</a>        );
-<a href=#1517 id=1517 data-nosnippet>1517</a>
-<a href=#1518 id=1518 data-nosnippet>1518</a>        <span class="kw">let </span>detail = parsed
-<a href=#1519 id=1519 data-nosnippet>1519</a>            .sections
-<a href=#1520 id=1520 data-nosnippet>1520</a>            .iter()
-<a href=#1521 id=1521 data-nosnippet>1521</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
-<a href=#1522 id=1522 data-nosnippet>1522</a>                Content::Waveform3BandDetail(detail) =&gt; <span class="prelude-val">Some</span>(detail),
-<a href=#1523 id=1523 data-nosnippet>1523</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#1524 id=1524 data-nosnippet>1524</a>            })
-<a href=#1525 id=1525 data-nosnippet>1525</a>            .unwrap();
-<a href=#1526 id=1526 data-nosnippet>1526</a>        <span class="macro">assert_eq!</span>(
-<a href=#1527 id=1527 data-nosnippet>1527</a>            detail.data,
-<a href=#1528 id=1528 data-nosnippet>1528</a>            <span class="macro">vec!</span>[Waveform3BandDetailColumn {
-<a href=#1529 id=1529 data-nosnippet>1529</a>                energy_bottom_third_freq: <span class="number">0xaa</span>,
-<a href=#1530 id=1530 data-nosnippet>1530</a>                energy_mid_third_freq: <span class="number">0xbb</span>,
-<a href=#1531 id=1531 data-nosnippet>1531</a>                energy_top_third_freq: <span class="number">0xcc</span>,
-<a href=#1532 id=1532 data-nosnippet>1532</a>            }]
-<a href=#1533 id=1533 data-nosnippet>1533</a>        );
-<a href=#1534 id=1534 data-nosnippet>1534</a>    }
-<a href=#1535 id=1535 data-nosnippet>1535</a>
-<a href=#1536 id=1536 data-nosnippet>1536</a>    <span class="attr">#[test]
-<a href=#1537 id=1537 data-nosnippet>1537</a>    </span><span class="kw">fn </span>rgb_waveform_detail_column_roundtrips_bytes() {
-<a href=#1538 id=1538 data-nosnippet>1538</a>        <span class="kw">let </span>entry = WaveformColorDetailColumn::from_bytes([<span class="number">0xd1</span>, <span class="number">0x48</span>]);
-<a href=#1539 id=1539 data-nosnippet>1539</a>        <span class="macro">assert_eq!</span>(entry.red(), <span class="number">1</span>);
-<a href=#1540 id=1540 data-nosnippet>1540</a>        <span class="macro">assert_eq!</span>(entry.green(), <span class="number">2</span>);
-<a href=#1541 id=1541 data-nosnippet>1541</a>        <span class="macro">assert_eq!</span>(entry.blue(), <span class="number">3</span>);
-<a href=#1542 id=1542 data-nosnippet>1542</a>        <span class="macro">assert_eq!</span>(entry.height(), <span class="number">4</span>);
-<a href=#1543 id=1543 data-nosnippet>1543</a>        <span class="macro">assert_eq!</span>(entry.low_bits(), <span class="number">1</span>);
-<a href=#1544 id=1544 data-nosnippet>1544</a>        <span class="macro">assert_eq!</span>(entry.into_bytes(), [<span class="number">0xd1</span>, <span class="number">0x48</span>]);
-<a href=#1545 id=1545 data-nosnippet>1545</a>    }
-<a href=#1546 id=1546 data-nosnippet>1546</a>
-<a href=#1547 id=1547 data-nosnippet>1547</a>    <span class="doccomment">/// The sweep fixture was generated by analyzing a frequency sweep from 20 kHz down to 20 Hz,
-<a href=#1548 id=1548 data-nosnippet>1548</a>    /// repeated three times (stereo, left channel, right channel). This means that at the
-<a href=#1549 id=1549 data-nosnippet>1549</a>    /// beginning of the track, almost all energy is in the high frequency band, while energy
-<a href=#1550 id=1550 data-nosnippet>1550</a>    /// shifts to the mid band around 15% and to the low band around 25% of the track duration.
-<a href=#1551 id=1551 data-nosnippet>1551</a>    </span><span class="attr">#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-<a href=#1552 id=1552 data-nosnippet>1552</a>    </span><span class="kw">enum </span>Band {
-<a href=#1553 id=1553 data-nosnippet>1553</a>        Low,
-<a href=#1554 id=1554 data-nosnippet>1554</a>        Mid,
-<a href=#1555 id=1555 data-nosnippet>1555</a>        High,
-<a href=#1556 id=1556 data-nosnippet>1556</a>    }
-<a href=#1557 id=1557 data-nosnippet>1557</a>
-<a href=#1558 id=1558 data-nosnippet>1558</a>    <span class="kw">const </span>SWEEP_EXPECTATIONS: [(f32, Band); <span class="number">3</span>] =
-<a href=#1559 id=1559 data-nosnippet>1559</a>        [(<span class="number">0.05</span>, Band::High), (<span class="number">0.15</span>, Band::Mid), (<span class="number">0.25</span>, Band::Low)];
-<a href=#1560 id=1560 data-nosnippet>1560</a>
-<a href=#1561 id=1561 data-nosnippet>1561</a>    <span class="doccomment">/// Asserts that the given column encodes the expected dominant frequency band, and that
-<a href=#1562 id=1562 data-nosnippet>1562</a>    /// the dominant band carries almost all of the column's energy.
-<a href=#1563 id=1563 data-nosnippet>1563</a>    </span><span class="kw">fn </span>assert_sweep_column_band(
-<a href=#1564 id=1564 data-nosnippet>1564</a>        fraction: f32,
-<a href=#1565 id=1565 data-nosnippet>1565</a>        expected_band: Band,
-<a href=#1566 id=1566 data-nosnippet>1566</a>        section: <span class="kw-2">&amp;</span>str,
-<a href=#1567 id=1567 data-nosnippet>1567</a>        low: u16,
-<a href=#1568 id=1568 data-nosnippet>1568</a>        mid: u16,
-<a href=#1569 id=1569 data-nosnippet>1569</a>        high: u16,
-<a href=#1570 id=1570 data-nosnippet>1570</a>    ) {
-<a href=#1571 id=1571 data-nosnippet>1571</a>        <span class="kw">let </span>dominant = <span class="kw">if </span>low &gt;= mid &amp;&amp; low &gt;= high {
-<a href=#1572 id=1572 data-nosnippet>1572</a>            Band::Low
-<a href=#1573 id=1573 data-nosnippet>1573</a>        } <span class="kw">else if </span>mid &gt;= high {
-<a href=#1574 id=1574 data-nosnippet>1574</a>            Band::Mid
-<a href=#1575 id=1575 data-nosnippet>1575</a>        } <span class="kw">else </span>{
-<a href=#1576 id=1576 data-nosnippet>1576</a>            Band::High
-<a href=#1577 id=1577 data-nosnippet>1577</a>        };
-<a href=#1578 id=1578 data-nosnippet>1578</a>        <span class="macro">assert_eq!</span>(dominant, expected_band, <span class="string">"{section} at {fraction}"</span>);
-<a href=#1579 id=1579 data-nosnippet>1579</a>        <span class="kw">let </span>total = low + mid + high;
-<a href=#1580 id=1580 data-nosnippet>1580</a>        <span class="kw">let </span>dominant_energy = <span class="kw">match </span>dominant {
-<a href=#1581 id=1581 data-nosnippet>1581</a>            Band::Low =&gt; low,
-<a href=#1582 id=1582 data-nosnippet>1582</a>            Band::Mid =&gt; mid,
-<a href=#1583 id=1583 data-nosnippet>1583</a>            Band::High =&gt; high,
-<a href=#1584 id=1584 data-nosnippet>1584</a>        };
-<a href=#1585 id=1585 data-nosnippet>1585</a>        <span class="macro">assert!</span>(
-<a href=#1586 id=1586 data-nosnippet>1586</a>            dominant_energy * <span class="number">2 </span>&gt; total,
-<a href=#1587 id=1587 data-nosnippet>1587</a>            <span class="string">"{section} at {fraction}: dominant band carries less than half the energy \
-<a href=#1588 id=1588 data-nosnippet>1588</a>             (low={low}, mid={mid}, high={high})"
-<a href=#1589 id=1589 data-nosnippet>1589</a>        </span>);
-<a href=#1590 id=1590 data-nosnippet>1590</a>    }
-<a href=#1591 id=1591 data-nosnippet>1591</a>
-<a href=#1592 id=1592 data-nosnippet>1592</a>    <span class="doccomment">/// The monochrome previews (PWAV and PWV2) in the .DAT file do not encode frequency band
-<a href=#1593 id=1593 data-nosnippet>1593</a>    /// information, but their structure should parse with the expected number of columns.
-<a href=#1594 id=1594 data-nosnippet>1594</a>    </span><span class="attr">#[test]
-<a href=#1595 id=1595 data-nosnippet>1595</a>    </span><span class="kw">fn </span>sweep_fixture_dat_monochrome_previews() {
-<a href=#1596 id=1596 data-nosnippet>1596</a>        <span class="kw">let </span>dat_data = std::fs::read(<span class="macro">concat!</span>(
-<a href=#1597 id=1597 data-nosnippet>1597</a>            <span class="macro">env!</span>(<span class="string">"CARGO_MANIFEST_DIR"</span>),
-<a href=#1598 id=1598 data-nosnippet>1598</a>            <span class="string">"/data/anlz/sweep/ANLZ0000.DAT"
-<a href=#1599 id=1599 data-nosnippet>1599</a>        </span>))
-<a href=#1600 id=1600 data-nosnippet>1600</a>        .unwrap();
-<a href=#1601 id=1601 data-nosnippet>1601</a>        <span class="kw">let </span>anlz = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(<span class="kw-2">&amp;</span>dat_data)).unwrap();
-<a href=#1602 id=1602 data-nosnippet>1602</a>
-<a href=#1603 id=1603 data-nosnippet>1603</a>        <span class="kw">let </span>preview = anlz
-<a href=#1604 id=1604 data-nosnippet>1604</a>            .sections
-<a href=#1605 id=1605 data-nosnippet>1605</a>            .iter()
-<a href=#1606 id=1606 data-nosnippet>1606</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
-<a href=#1607 id=1607 data-nosnippet>1607</a>                Content::WaveformPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
-<a href=#1608 id=1608 data-nosnippet>1608</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#1609 id=1609 data-nosnippet>1609</a>            })
-<a href=#1610 id=1610 data-nosnippet>1610</a>            .unwrap();
-<a href=#1611 id=1611 data-nosnippet>1611</a>        <span class="macro">assert_eq!</span>(preview.data.len(), <span class="number">400</span>);
-<a href=#1612 id=1612 data-nosnippet>1612</a>        <span class="macro">assert!</span>(preview.data.iter().any(|column| column.height() &gt; <span class="number">0</span>));
-<a href=#1613 id=1613 data-nosnippet>1613</a>
-<a href=#1614 id=1614 data-nosnippet>1614</a>        <span class="kw">let </span>tiny_preview = anlz
-<a href=#1615 id=1615 data-nosnippet>1615</a>            .sections
-<a href=#1616 id=1616 data-nosnippet>1616</a>            .iter()
-<a href=#1617 id=1617 data-nosnippet>1617</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
-<a href=#1618 id=1618 data-nosnippet>1618</a>                Content::TinyWaveformPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
-<a href=#1619 id=1619 data-nosnippet>1619</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#1620 id=1620 data-nosnippet>1620</a>            })
-<a href=#1621 id=1621 data-nosnippet>1621</a>            .unwrap();
-<a href=#1622 id=1622 data-nosnippet>1622</a>        <span class="macro">assert_eq!</span>(tiny_preview.data.len(), <span class="number">100</span>);
-<a href=#1623 id=1623 data-nosnippet>1623</a>        <span class="macro">assert!</span>(tiny_preview.data.iter().any(|column| column.height() &gt; <span class="number">0</span>));
-<a href=#1624 id=1624 data-nosnippet>1624</a>    }
-<a href=#1625 id=1625 data-nosnippet>1625</a>
-<a href=#1626 id=1626 data-nosnippet>1626</a>    <span class="doccomment">/// The .EXT file contains the RGB color preview (PWV4).
-<a href=#1627 id=1627 data-nosnippet>1627</a>    </span><span class="attr">#[test]
-<a href=#1628 id=1628 data-nosnippet>1628</a>    </span><span class="kw">fn </span>sweep_fixture_ext_rgb_preview_bands() {
-<a href=#1629 id=1629 data-nosnippet>1629</a>        <span class="kw">let </span>ext_data = std::fs::read(<span class="macro">concat!</span>(
-<a href=#1630 id=1630 data-nosnippet>1630</a>            <span class="macro">env!</span>(<span class="string">"CARGO_MANIFEST_DIR"</span>),
-<a href=#1631 id=1631 data-nosnippet>1631</a>            <span class="string">"/data/anlz/sweep/ANLZ0000.EXT"
-<a href=#1632 id=1632 data-nosnippet>1632</a>        </span>))
-<a href=#1633 id=1633 data-nosnippet>1633</a>        .unwrap();
-<a href=#1634 id=1634 data-nosnippet>1634</a>        <span class="kw">let </span>anlz = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(<span class="kw-2">&amp;</span>ext_data)).unwrap();
-<a href=#1635 id=1635 data-nosnippet>1635</a>        <span class="kw">let </span>rgb_preview = anlz
-<a href=#1636 id=1636 data-nosnippet>1636</a>            .sections
-<a href=#1637 id=1637 data-nosnippet>1637</a>            .iter()
-<a href=#1638 id=1638 data-nosnippet>1638</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
-<a href=#1639 id=1639 data-nosnippet>1639</a>                Content::WaveformColorPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
-<a href=#1640 id=1640 data-nosnippet>1640</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#1641 id=1641 data-nosnippet>1641</a>            })
-<a href=#1642 id=1642 data-nosnippet>1642</a>            .unwrap();
-<a href=#1643 id=1643 data-nosnippet>1643</a>        <span class="kw">let </span>rgb_columns = <span class="kw-2">&amp;</span>rgb_preview.data;
-<a href=#1644 id=1644 data-nosnippet>1644</a>        <span class="macro">assert_eq!</span>(rgb_columns.len(), <span class="number">1200</span>);
-<a href=#1645 id=1645 data-nosnippet>1645</a>        <span class="kw">for </span>(fraction, expected_band) <span class="kw">in </span>SWEEP_EXPECTATIONS {
-<a href=#1646 id=1646 data-nosnippet>1646</a>            <span class="kw">let </span>column = <span class="kw-2">&amp;</span>rgb_columns[(rgb_columns.len() <span class="kw">as </span>f32 * fraction) <span class="kw">as </span>usize];
-<a href=#1647 id=1647 data-nosnippet>1647</a>            assert_sweep_column_band(
-<a href=#1648 id=1648 data-nosnippet>1648</a>                fraction,
-<a href=#1649 id=1649 data-nosnippet>1649</a>                expected_band,
-<a href=#1650 id=1650 data-nosnippet>1650</a>                <span class="string">"PWV4"</span>,
-<a href=#1651 id=1651 data-nosnippet>1651</a>                u16::from(column.energy_bottom_third_freq),
-<a href=#1652 id=1652 data-nosnippet>1652</a>                u16::from(column.energy_mid_third_freq),
-<a href=#1653 id=1653 data-nosnippet>1653</a>                u16::from(column.energy_top_third_freq),
-<a href=#1654 id=1654 data-nosnippet>1654</a>            );
-<a href=#1655 id=1655 data-nosnippet>1655</a>        }
-<a href=#1656 id=1656 data-nosnippet>1656</a>    }
-<a href=#1657 id=1657 data-nosnippet>1657</a>
-<a href=#1658 id=1658 data-nosnippet>1658</a>    <span class="doccomment">/// The .2EX file contains the 3-band preview (PWV6).
-<a href=#1659 id=1659 data-nosnippet>1659</a>    </span><span class="attr">#[test]
-<a href=#1660 id=1660 data-nosnippet>1660</a>    </span><span class="kw">fn </span>sweep_fixture_2ex_three_band_preview_bands() {
-<a href=#1661 id=1661 data-nosnippet>1661</a>        <span class="kw">let </span>two_ex_data = std::fs::read(<span class="macro">concat!</span>(
-<a href=#1662 id=1662 data-nosnippet>1662</a>            <span class="macro">env!</span>(<span class="string">"CARGO_MANIFEST_DIR"</span>),
-<a href=#1663 id=1663 data-nosnippet>1663</a>            <span class="string">"/data/anlz/sweep/ANLZ0000.2EX"
-<a href=#1664 id=1664 data-nosnippet>1664</a>        </span>))
-<a href=#1665 id=1665 data-nosnippet>1665</a>        .unwrap();
-<a href=#1666 id=1666 data-nosnippet>1666</a>        <span class="kw">let </span>anlz = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(<span class="kw-2">&amp;</span>two_ex_data)).unwrap();
-<a href=#1667 id=1667 data-nosnippet>1667</a>        <span class="kw">let </span>three_band_preview = anlz
-<a href=#1668 id=1668 data-nosnippet>1668</a>            .sections
-<a href=#1669 id=1669 data-nosnippet>1669</a>            .iter()
-<a href=#1670 id=1670 data-nosnippet>1670</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
-<a href=#1671 id=1671 data-nosnippet>1671</a>                Content::Waveform3BandPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
-<a href=#1672 id=1672 data-nosnippet>1672</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#1673 id=1673 data-nosnippet>1673</a>            })
-<a href=#1674 id=1674 data-nosnippet>1674</a>            .unwrap();
-<a href=#1675 id=1675 data-nosnippet>1675</a>        <span class="kw">let </span>three_band_columns = <span class="kw-2">&amp;</span>three_band_preview.data;
-<a href=#1676 id=1676 data-nosnippet>1676</a>        <span class="macro">assert_eq!</span>(three_band_columns.len(), <span class="number">1200</span>);
-<a href=#1677 id=1677 data-nosnippet>1677</a>        <span class="kw">for </span>(fraction, expected_band) <span class="kw">in </span>SWEEP_EXPECTATIONS {
-<a href=#1678 id=1678 data-nosnippet>1678</a>            <span class="kw">let </span>column = <span class="kw-2">&amp;</span>three_band_columns[(three_band_columns.len() <span class="kw">as </span>f32 * fraction) <span class="kw">as </span>usize];
-<a href=#1679 id=1679 data-nosnippet>1679</a>            assert_sweep_column_band(
-<a href=#1680 id=1680 data-nosnippet>1680</a>                fraction,
-<a href=#1681 id=1681 data-nosnippet>1681</a>                expected_band,
-<a href=#1682 id=1682 data-nosnippet>1682</a>                <span class="string">"PWV6"</span>,
-<a href=#1683 id=1683 data-nosnippet>1683</a>                u16::from(column.energy_bottom_third_freq),
-<a href=#1684 id=1684 data-nosnippet>1684</a>                u16::from(column.energy_mid_third_freq),
-<a href=#1685 id=1685 data-nosnippet>1685</a>                u16::from(column.energy_top_third_freq),
-<a href=#1686 id=1686 data-nosnippet>1686</a>            );
-<a href=#1687 id=1687 data-nosnippet>1687</a>        }
-<a href=#1688 id=1688 data-nosnippet>1688</a>    }
-<a href=#1689 id=1689 data-nosnippet>1689</a>}
+<a href=#1359 id=1359 data-nosnippet>1359</a>    <span class="attr">#[test]
+<a href=#1360 id=1360 data-nosnippet>1360</a>    </span><span class="kw">fn </span>extended_cue_empty_comment_roundtrip() {
+<a href=#1361 id=1361 data-nosnippet>1361</a>        <span class="comment">// Real ExtendedCue with an empty comment (len_comment=0), extracted
+<a href=#1362 id=1362 data-nosnippet>1362</a>        // from a file provided by @FizzyApple12
+<a href=#1363 id=1363 data-nosnippet>1363</a>        // This would have failed to parse before the fix that replaced
+<a href=#1364 id=1364 data-nosnippet>1364</a>        // NullWideString with LenPrefixedWideString for the `comment` field.
+<a href=#1365 id=1365 data-nosnippet>1365</a>        </span><span class="kw">let </span>raw = [
+<a href=#1366 id=1366 data-nosnippet>1366</a>            <span class="number">0x50</span>, <span class="number">0x43</span>, <span class="number">0x50</span>, <span class="number">0x32</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x10</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x58</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
+<a href=#1367 id=1367 data-nosnippet>1367</a>            <span class="number">0x00</span>, <span class="number">0x04</span>, <span class="number">0x01</span>, <span class="number">0x00</span>, <span class="number">0x03</span>, <span class="number">0xe8</span>, <span class="number">0x00</span>, <span class="number">0x04</span>, <span class="number">0x62</span>, <span class="number">0xf7</span>, <span class="number">0xff</span>, <span class="number">0xff</span>, <span class="number">0xff</span>, <span class="number">0xff</span>,
+<a href=#1368 id=1368 data-nosnippet>1368</a>            <span class="number">0x00</span>, <span class="number">0x01</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
+<a href=#1369 id=1369 data-nosnippet>1369</a>            <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x4d</span>, <span class="number">0x00</span>, <span class="number">0xff</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0xc1</span>, <span class="number">0x70</span>, <span class="number">0x00</span>,
+<a href=#1370 id=1370 data-nosnippet>1370</a>            <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x02</span>, <span class="number">0x30</span>,
+<a href=#1371 id=1371 data-nosnippet>1371</a>            <span class="number">0x77</span>, <span class="number">0x61</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x10</span>, <span class="number">0x00</span>,
+<a href=#1372 id=1372 data-nosnippet>1372</a>            <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
+<a href=#1373 id=1373 data-nosnippet>1373</a>        ];
+<a href=#1374 id=1374 data-nosnippet>1374</a>
+<a href=#1375 id=1375 data-nosnippet>1375</a>        <span class="kw">let </span>cue = ExtendedCue {
+<a href=#1376 id=1376 data-nosnippet>1376</a>            header: Header {
+<a href=#1377 id=1377 data-nosnippet>1377</a>                kind: ContentKind::ExtendedCue,
+<a href=#1378 id=1378 data-nosnippet>1378</a>                size: <span class="number">16</span>,
+<a href=#1379 id=1379 data-nosnippet>1379</a>                total_size: <span class="number">88</span>,
+<a href=#1380 id=1380 data-nosnippet>1380</a>            },
+<a href=#1381 id=1381 data-nosnippet>1381</a>            hot_cue: <span class="number">4</span>,
+<a href=#1382 id=1382 data-nosnippet>1382</a>            cue_type: CueType::Point,
+<a href=#1383 id=1383 data-nosnippet>1383</a>            unknown1: <span class="number">0</span>,
+<a href=#1384 id=1384 data-nosnippet>1384</a>            unknown2: <span class="number">1000</span>,
+<a href=#1385 id=1385 data-nosnippet>1385</a>            time: <span class="number">287479</span>,
+<a href=#1386 id=1386 data-nosnippet>1386</a>            loop_time: <span class="number">4294967295</span>,
+<a href=#1387 id=1387 data-nosnippet>1387</a>            color: ColorIndex::None,
+<a href=#1388 id=1388 data-nosnippet>1388</a>            unknown3: <span class="number">1</span>,
+<a href=#1389 id=1389 data-nosnippet>1389</a>            unknown4: <span class="number">0</span>,
+<a href=#1390 id=1390 data-nosnippet>1390</a>            unknown5: <span class="number">0</span>,
+<a href=#1391 id=1391 data-nosnippet>1391</a>            loop_numerator: <span class="number">0</span>,
+<a href=#1392 id=1392 data-nosnippet>1392</a>            loop_denominator: <span class="number">0</span>,
+<a href=#1393 id=1393 data-nosnippet>1393</a>            comment: LenPrefixedWideString(String::new()),
+<a href=#1394 id=1394 data-nosnippet>1394</a>            hot_cue_color_index: <span class="number">0</span>,
+<a href=#1395 id=1395 data-nosnippet>1395</a>            hot_cue_color_rgb: (<span class="number">0x4d</span>, <span class="number">0x00</span>, <span class="number">0xff</span>),
+<a href=#1396 id=1396 data-nosnippet>1396</a>            unknown6: <span class="number">0</span>,
+<a href=#1397 id=1397 data-nosnippet>1397</a>            unknown7: <span class="number">0x00c17000</span>,
+<a href=#1398 id=1398 data-nosnippet>1398</a>            unknown8: <span class="number">0</span>,
+<a href=#1399 id=1399 data-nosnippet>1399</a>            unknown9: <span class="number">0</span>,
+<a href=#1400 id=1400 data-nosnippet>1400</a>            unknown10: <span class="number">0</span>,
+<a href=#1401 id=1401 data-nosnippet>1401</a>            trailing: <span class="macro">vec!</span>[
+<a href=#1402 id=1402 data-nosnippet>1402</a>                <span class="number">0x02</span>, <span class="number">0x30</span>, <span class="number">0x77</span>, <span class="number">0x61</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
+<a href=#1403 id=1403 data-nosnippet>1403</a>                <span class="number">0x10</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>,
+<a href=#1404 id=1404 data-nosnippet>1404</a>            ],
+<a href=#1405 id=1405 data-nosnippet>1405</a>        };
+<a href=#1406 id=1406 data-nosnippet>1406</a>
+<a href=#1407 id=1407 data-nosnippet>1407</a>        test_roundtrip(<span class="kw-2">&amp;</span>raw, cue);
+<a href=#1408 id=1408 data-nosnippet>1408</a>    }
+<a href=#1409 id=1409 data-nosnippet>1409</a>
+<a href=#1410 id=1410 data-nosnippet>1410</a>    <span class="attr">#[test]
+<a href=#1411 id=1411 data-nosnippet>1411</a>    </span><span class="kw">fn </span>waveform_color_calibration_roundtrips() {
+<a href=#1412 id=1412 data-nosnippet>1412</a>        <span class="kw">let </span>header_data = [<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>];
+<a href=#1413 id=1413 data-nosnippet>1413</a>        <span class="kw">let </span>file_header_size = <span class="number">12 </span>+ header_data.len() <span class="kw">as </span>u32;
+<a href=#1414 id=1414 data-nosnippet>1414</a>        <span class="kw">let </span>calibration = Section {
+<a href=#1415 id=1415 data-nosnippet>1415</a>            header: Header {
+<a href=#1416 id=1416 data-nosnippet>1416</a>                kind: ContentKind::Waveform3BandCalibration,
+<a href=#1417 id=1417 data-nosnippet>1417</a>                size: <span class="number">14</span>,
+<a href=#1418 id=1418 data-nosnippet>1418</a>                total_size: <span class="number">20</span>,
+<a href=#1419 id=1419 data-nosnippet>1419</a>            },
+<a href=#1420 id=1420 data-nosnippet>1420</a>            content: Content::Waveform3BandCalibration(Waveform3BandCalibration {
+<a href=#1421 id=1421 data-nosnippet>1421</a>                low_gain: <span class="number">80</span>,
+<a href=#1422 id=1422 data-nosnippet>1422</a>                mid_gain: <span class="number">100</span>,
+<a href=#1423 id=1423 data-nosnippet>1423</a>                high_gain: <span class="number">100</span>,
+<a href=#1424 id=1424 data-nosnippet>1424</a>            }),
+<a href=#1425 id=1425 data-nosnippet>1425</a>        };
+<a href=#1426 id=1426 data-nosnippet>1426</a>        <span class="kw">let </span>anlz = ANLZ {
+<a href=#1427 id=1427 data-nosnippet>1427</a>            header: Header {
+<a href=#1428 id=1428 data-nosnippet>1428</a>                kind: ContentKind::File,
+<a href=#1429 id=1429 data-nosnippet>1429</a>                size: file_header_size,
+<a href=#1430 id=1430 data-nosnippet>1430</a>                total_size: file_header_size + calibration.header.total_size,
+<a href=#1431 id=1431 data-nosnippet>1431</a>            },
+<a href=#1432 id=1432 data-nosnippet>1432</a>            header_data: header_data.to_vec(),
+<a href=#1433 id=1433 data-nosnippet>1433</a>            sections: <span class="macro">vec!</span>[calibration],
+<a href=#1434 id=1434 data-nosnippet>1434</a>        };
+<a href=#1435 id=1435 data-nosnippet>1435</a>
+<a href=#1436 id=1436 data-nosnippet>1436</a>        <span class="kw">let </span><span class="kw-2">mut </span>cursor = Cursor::new(Vec::new());
+<a href=#1437 id=1437 data-nosnippet>1437</a>        anlz.write(<span class="kw-2">&amp;mut </span>cursor).unwrap();
+<a href=#1438 id=1438 data-nosnippet>1438</a>        <span class="kw">let </span>parsed = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(cursor.into_inner())).unwrap();
+<a href=#1439 id=1439 data-nosnippet>1439</a>        <span class="kw">let </span>calibration = parsed
+<a href=#1440 id=1440 data-nosnippet>1440</a>            .sections
+<a href=#1441 id=1441 data-nosnippet>1441</a>            .iter()
+<a href=#1442 id=1442 data-nosnippet>1442</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
+<a href=#1443 id=1443 data-nosnippet>1443</a>                Content::Waveform3BandCalibration(calibration) =&gt; <span class="prelude-val">Some</span>(calibration),
+<a href=#1444 id=1444 data-nosnippet>1444</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#1445 id=1445 data-nosnippet>1445</a>            })
+<a href=#1446 id=1446 data-nosnippet>1446</a>            .unwrap();
+<a href=#1447 id=1447 data-nosnippet>1447</a>        <span class="macro">assert_eq!</span>(
+<a href=#1448 id=1448 data-nosnippet>1448</a>            (
+<a href=#1449 id=1449 data-nosnippet>1449</a>                calibration.low_gain,
+<a href=#1450 id=1450 data-nosnippet>1450</a>                calibration.mid_gain,
+<a href=#1451 id=1451 data-nosnippet>1451</a>                calibration.high_gain
+<a href=#1452 id=1452 data-nosnippet>1452</a>            ),
+<a href=#1453 id=1453 data-nosnippet>1453</a>            (<span class="number">80</span>, <span class="number">100</span>, <span class="number">100</span>)
+<a href=#1454 id=1454 data-nosnippet>1454</a>        );
+<a href=#1455 id=1455 data-nosnippet>1455</a>    }
+<a href=#1456 id=1456 data-nosnippet>1456</a>
+<a href=#1457 id=1457 data-nosnippet>1457</a>    <span class="attr">#[test]
+<a href=#1458 id=1458 data-nosnippet>1458</a>    </span><span class="kw">fn </span>waveform_high_resolution_sections_roundtrip() {
+<a href=#1459 id=1459 data-nosnippet>1459</a>        <span class="kw">let </span>header_data = [<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>];
+<a href=#1460 id=1460 data-nosnippet>1460</a>        <span class="kw">let </span>file_header_size = <span class="number">12 </span>+ header_data.len() <span class="kw">as </span>u32;
+<a href=#1461 id=1461 data-nosnippet>1461</a>        <span class="kw">let </span>preview = Section {
+<a href=#1462 id=1462 data-nosnippet>1462</a>            header: Header {
+<a href=#1463 id=1463 data-nosnippet>1463</a>                kind: ContentKind::Waveform3BandPreview,
+<a href=#1464 id=1464 data-nosnippet>1464</a>                size: <span class="number">20</span>,
+<a href=#1465 id=1465 data-nosnippet>1465</a>                total_size: <span class="number">26</span>,
+<a href=#1466 id=1466 data-nosnippet>1466</a>            },
+<a href=#1467 id=1467 data-nosnippet>1467</a>            content: Content::Waveform3BandPreview(Waveform3BandPreview {
+<a href=#1468 id=1468 data-nosnippet>1468</a>                data: <span class="macro">vec!</span>[
+<a href=#1469 id=1469 data-nosnippet>1469</a>                    Waveform3BandPreviewColumn {
+<a href=#1470 id=1470 data-nosnippet>1470</a>                        energy_bottom_third_freq: <span class="number">0x01</span>,
+<a href=#1471 id=1471 data-nosnippet>1471</a>                        energy_mid_third_freq: <span class="number">0x02</span>,
+<a href=#1472 id=1472 data-nosnippet>1472</a>                        energy_top_third_freq: <span class="number">0x03</span>,
+<a href=#1473 id=1473 data-nosnippet>1473</a>                    },
+<a href=#1474 id=1474 data-nosnippet>1474</a>                    Waveform3BandPreviewColumn {
+<a href=#1475 id=1475 data-nosnippet>1475</a>                        energy_bottom_third_freq: <span class="number">0x10</span>,
+<a href=#1476 id=1476 data-nosnippet>1476</a>                        energy_mid_third_freq: <span class="number">0x20</span>,
+<a href=#1477 id=1477 data-nosnippet>1477</a>                        energy_top_third_freq: <span class="number">0x30</span>,
+<a href=#1478 id=1478 data-nosnippet>1478</a>                    },
+<a href=#1479 id=1479 data-nosnippet>1479</a>                ],
+<a href=#1480 id=1480 data-nosnippet>1480</a>            }),
+<a href=#1481 id=1481 data-nosnippet>1481</a>        };
+<a href=#1482 id=1482 data-nosnippet>1482</a>        <span class="kw">let </span>detail = Section {
+<a href=#1483 id=1483 data-nosnippet>1483</a>            header: Header {
+<a href=#1484 id=1484 data-nosnippet>1484</a>                kind: ContentKind::Waveform3BandDetail,
+<a href=#1485 id=1485 data-nosnippet>1485</a>                size: <span class="number">24</span>,
+<a href=#1486 id=1486 data-nosnippet>1486</a>                total_size: <span class="number">27</span>,
+<a href=#1487 id=1487 data-nosnippet>1487</a>            },
+<a href=#1488 id=1488 data-nosnippet>1488</a>            content: Content::Waveform3BandDetail(Waveform3BandDetail {
+<a href=#1489 id=1489 data-nosnippet>1489</a>                data: <span class="macro">vec!</span>[Waveform3BandDetailColumn {
+<a href=#1490 id=1490 data-nosnippet>1490</a>                    energy_bottom_third_freq: <span class="number">0xaa</span>,
+<a href=#1491 id=1491 data-nosnippet>1491</a>                    energy_mid_third_freq: <span class="number">0xbb</span>,
+<a href=#1492 id=1492 data-nosnippet>1492</a>                    energy_top_third_freq: <span class="number">0xcc</span>,
+<a href=#1493 id=1493 data-nosnippet>1493</a>                }],
+<a href=#1494 id=1494 data-nosnippet>1494</a>            }),
+<a href=#1495 id=1495 data-nosnippet>1495</a>        };
+<a href=#1496 id=1496 data-nosnippet>1496</a>        <span class="kw">let </span>anlz = ANLZ {
+<a href=#1497 id=1497 data-nosnippet>1497</a>            header: Header {
+<a href=#1498 id=1498 data-nosnippet>1498</a>                kind: ContentKind::File,
+<a href=#1499 id=1499 data-nosnippet>1499</a>                size: file_header_size,
+<a href=#1500 id=1500 data-nosnippet>1500</a>                total_size: file_header_size + preview.header.total_size + detail.header.total_size,
+<a href=#1501 id=1501 data-nosnippet>1501</a>            },
+<a href=#1502 id=1502 data-nosnippet>1502</a>            header_data: header_data.to_vec(),
+<a href=#1503 id=1503 data-nosnippet>1503</a>            sections: <span class="macro">vec!</span>[preview, detail],
+<a href=#1504 id=1504 data-nosnippet>1504</a>        };
+<a href=#1505 id=1505 data-nosnippet>1505</a>
+<a href=#1506 id=1506 data-nosnippet>1506</a>        <span class="kw">let </span><span class="kw-2">mut </span>cursor = Cursor::new(Vec::new());
+<a href=#1507 id=1507 data-nosnippet>1507</a>        anlz.write(<span class="kw-2">&amp;mut </span>cursor).unwrap();
+<a href=#1508 id=1508 data-nosnippet>1508</a>        <span class="kw">let </span>parsed = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(cursor.into_inner())).unwrap();
+<a href=#1509 id=1509 data-nosnippet>1509</a>
+<a href=#1510 id=1510 data-nosnippet>1510</a>        <span class="kw">let </span>preview = parsed
+<a href=#1511 id=1511 data-nosnippet>1511</a>            .sections
+<a href=#1512 id=1512 data-nosnippet>1512</a>            .iter()
+<a href=#1513 id=1513 data-nosnippet>1513</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
+<a href=#1514 id=1514 data-nosnippet>1514</a>                Content::Waveform3BandPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
+<a href=#1515 id=1515 data-nosnippet>1515</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#1516 id=1516 data-nosnippet>1516</a>            })
+<a href=#1517 id=1517 data-nosnippet>1517</a>            .unwrap();
+<a href=#1518 id=1518 data-nosnippet>1518</a>        <span class="macro">assert_eq!</span>(
+<a href=#1519 id=1519 data-nosnippet>1519</a>            preview.data,
+<a href=#1520 id=1520 data-nosnippet>1520</a>            <span class="macro">vec!</span>[
+<a href=#1521 id=1521 data-nosnippet>1521</a>                Waveform3BandPreviewColumn {
+<a href=#1522 id=1522 data-nosnippet>1522</a>                    energy_bottom_third_freq: <span class="number">0x01</span>,
+<a href=#1523 id=1523 data-nosnippet>1523</a>                    energy_mid_third_freq: <span class="number">0x02</span>,
+<a href=#1524 id=1524 data-nosnippet>1524</a>                    energy_top_third_freq: <span class="number">0x03</span>,
+<a href=#1525 id=1525 data-nosnippet>1525</a>                },
+<a href=#1526 id=1526 data-nosnippet>1526</a>                Waveform3BandPreviewColumn {
+<a href=#1527 id=1527 data-nosnippet>1527</a>                    energy_bottom_third_freq: <span class="number">0x10</span>,
+<a href=#1528 id=1528 data-nosnippet>1528</a>                    energy_mid_third_freq: <span class="number">0x20</span>,
+<a href=#1529 id=1529 data-nosnippet>1529</a>                    energy_top_third_freq: <span class="number">0x30</span>,
+<a href=#1530 id=1530 data-nosnippet>1530</a>                },
+<a href=#1531 id=1531 data-nosnippet>1531</a>            ]
+<a href=#1532 id=1532 data-nosnippet>1532</a>        );
+<a href=#1533 id=1533 data-nosnippet>1533</a>
+<a href=#1534 id=1534 data-nosnippet>1534</a>        <span class="kw">let </span>detail = parsed
+<a href=#1535 id=1535 data-nosnippet>1535</a>            .sections
+<a href=#1536 id=1536 data-nosnippet>1536</a>            .iter()
+<a href=#1537 id=1537 data-nosnippet>1537</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
+<a href=#1538 id=1538 data-nosnippet>1538</a>                Content::Waveform3BandDetail(detail) =&gt; <span class="prelude-val">Some</span>(detail),
+<a href=#1539 id=1539 data-nosnippet>1539</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#1540 id=1540 data-nosnippet>1540</a>            })
+<a href=#1541 id=1541 data-nosnippet>1541</a>            .unwrap();
+<a href=#1542 id=1542 data-nosnippet>1542</a>        <span class="macro">assert_eq!</span>(
+<a href=#1543 id=1543 data-nosnippet>1543</a>            detail.data,
+<a href=#1544 id=1544 data-nosnippet>1544</a>            <span class="macro">vec!</span>[Waveform3BandDetailColumn {
+<a href=#1545 id=1545 data-nosnippet>1545</a>                energy_bottom_third_freq: <span class="number">0xaa</span>,
+<a href=#1546 id=1546 data-nosnippet>1546</a>                energy_mid_third_freq: <span class="number">0xbb</span>,
+<a href=#1547 id=1547 data-nosnippet>1547</a>                energy_top_third_freq: <span class="number">0xcc</span>,
+<a href=#1548 id=1548 data-nosnippet>1548</a>            }]
+<a href=#1549 id=1549 data-nosnippet>1549</a>        );
+<a href=#1550 id=1550 data-nosnippet>1550</a>    }
+<a href=#1551 id=1551 data-nosnippet>1551</a>
+<a href=#1552 id=1552 data-nosnippet>1552</a>    <span class="attr">#[test]
+<a href=#1553 id=1553 data-nosnippet>1553</a>    </span><span class="kw">fn </span>rgb_waveform_detail_column_roundtrips_bytes() {
+<a href=#1554 id=1554 data-nosnippet>1554</a>        <span class="kw">let </span>entry = WaveformColorDetailColumn::from_bytes([<span class="number">0xd1</span>, <span class="number">0x48</span>]);
+<a href=#1555 id=1555 data-nosnippet>1555</a>        <span class="macro">assert_eq!</span>(entry.red(), <span class="number">1</span>);
+<a href=#1556 id=1556 data-nosnippet>1556</a>        <span class="macro">assert_eq!</span>(entry.green(), <span class="number">2</span>);
+<a href=#1557 id=1557 data-nosnippet>1557</a>        <span class="macro">assert_eq!</span>(entry.blue(), <span class="number">3</span>);
+<a href=#1558 id=1558 data-nosnippet>1558</a>        <span class="macro">assert_eq!</span>(entry.height(), <span class="number">4</span>);
+<a href=#1559 id=1559 data-nosnippet>1559</a>        <span class="macro">assert_eq!</span>(entry.low_bits(), <span class="number">1</span>);
+<a href=#1560 id=1560 data-nosnippet>1560</a>        <span class="macro">assert_eq!</span>(entry.into_bytes(), [<span class="number">0xd1</span>, <span class="number">0x48</span>]);
+<a href=#1561 id=1561 data-nosnippet>1561</a>    }
+<a href=#1562 id=1562 data-nosnippet>1562</a>
+<a href=#1563 id=1563 data-nosnippet>1563</a>    <span class="doccomment">/// The sweep fixture was generated by analyzing a frequency sweep from 20 kHz down to 20 Hz,
+<a href=#1564 id=1564 data-nosnippet>1564</a>    /// repeated three times (stereo, left channel, right channel). This means that at the
+<a href=#1565 id=1565 data-nosnippet>1565</a>    /// beginning of the track, almost all energy is in the high frequency band, while energy
+<a href=#1566 id=1566 data-nosnippet>1566</a>    /// shifts to the mid band around 15% and to the low band around 25% of the track duration.
+<a href=#1567 id=1567 data-nosnippet>1567</a>    </span><span class="attr">#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+<a href=#1568 id=1568 data-nosnippet>1568</a>    </span><span class="kw">enum </span>Band {
+<a href=#1569 id=1569 data-nosnippet>1569</a>        Low,
+<a href=#1570 id=1570 data-nosnippet>1570</a>        Mid,
+<a href=#1571 id=1571 data-nosnippet>1571</a>        High,
+<a href=#1572 id=1572 data-nosnippet>1572</a>    }
+<a href=#1573 id=1573 data-nosnippet>1573</a>
+<a href=#1574 id=1574 data-nosnippet>1574</a>    <span class="kw">const </span>SWEEP_EXPECTATIONS: [(f32, Band); <span class="number">3</span>] =
+<a href=#1575 id=1575 data-nosnippet>1575</a>        [(<span class="number">0.05</span>, Band::High), (<span class="number">0.15</span>, Band::Mid), (<span class="number">0.25</span>, Band::Low)];
+<a href=#1576 id=1576 data-nosnippet>1576</a>
+<a href=#1577 id=1577 data-nosnippet>1577</a>    <span class="doccomment">/// Asserts that the given column encodes the expected dominant frequency band, and that
+<a href=#1578 id=1578 data-nosnippet>1578</a>    /// the dominant band carries almost all of the column's energy.
+<a href=#1579 id=1579 data-nosnippet>1579</a>    </span><span class="kw">fn </span>assert_sweep_column_band(
+<a href=#1580 id=1580 data-nosnippet>1580</a>        fraction: f32,
+<a href=#1581 id=1581 data-nosnippet>1581</a>        expected_band: Band,
+<a href=#1582 id=1582 data-nosnippet>1582</a>        section: <span class="kw-2">&amp;</span>str,
+<a href=#1583 id=1583 data-nosnippet>1583</a>        low: u16,
+<a href=#1584 id=1584 data-nosnippet>1584</a>        mid: u16,
+<a href=#1585 id=1585 data-nosnippet>1585</a>        high: u16,
+<a href=#1586 id=1586 data-nosnippet>1586</a>    ) {
+<a href=#1587 id=1587 data-nosnippet>1587</a>        <span class="kw">let </span>dominant = <span class="kw">if </span>low &gt;= mid &amp;&amp; low &gt;= high {
+<a href=#1588 id=1588 data-nosnippet>1588</a>            Band::Low
+<a href=#1589 id=1589 data-nosnippet>1589</a>        } <span class="kw">else if </span>mid &gt;= high {
+<a href=#1590 id=1590 data-nosnippet>1590</a>            Band::Mid
+<a href=#1591 id=1591 data-nosnippet>1591</a>        } <span class="kw">else </span>{
+<a href=#1592 id=1592 data-nosnippet>1592</a>            Band::High
+<a href=#1593 id=1593 data-nosnippet>1593</a>        };
+<a href=#1594 id=1594 data-nosnippet>1594</a>        <span class="macro">assert_eq!</span>(dominant, expected_band, <span class="string">"{section} at {fraction}"</span>);
+<a href=#1595 id=1595 data-nosnippet>1595</a>        <span class="kw">let </span>total = low + mid + high;
+<a href=#1596 id=1596 data-nosnippet>1596</a>        <span class="kw">let </span>dominant_energy = <span class="kw">match </span>dominant {
+<a href=#1597 id=1597 data-nosnippet>1597</a>            Band::Low =&gt; low,
+<a href=#1598 id=1598 data-nosnippet>1598</a>            Band::Mid =&gt; mid,
+<a href=#1599 id=1599 data-nosnippet>1599</a>            Band::High =&gt; high,
+<a href=#1600 id=1600 data-nosnippet>1600</a>        };
+<a href=#1601 id=1601 data-nosnippet>1601</a>        <span class="macro">assert!</span>(
+<a href=#1602 id=1602 data-nosnippet>1602</a>            dominant_energy * <span class="number">2 </span>&gt; total,
+<a href=#1603 id=1603 data-nosnippet>1603</a>            <span class="string">"{section} at {fraction}: dominant band carries less than half the energy \
+<a href=#1604 id=1604 data-nosnippet>1604</a>             (low={low}, mid={mid}, high={high})"
+<a href=#1605 id=1605 data-nosnippet>1605</a>        </span>);
+<a href=#1606 id=1606 data-nosnippet>1606</a>    }
+<a href=#1607 id=1607 data-nosnippet>1607</a>
+<a href=#1608 id=1608 data-nosnippet>1608</a>    <span class="doccomment">/// The monochrome previews (PWAV and PWV2) in the .DAT file do not encode frequency band
+<a href=#1609 id=1609 data-nosnippet>1609</a>    /// information, but their structure should parse with the expected number of columns.
+<a href=#1610 id=1610 data-nosnippet>1610</a>    </span><span class="attr">#[test]
+<a href=#1611 id=1611 data-nosnippet>1611</a>    </span><span class="kw">fn </span>sweep_fixture_dat_monochrome_previews() {
+<a href=#1612 id=1612 data-nosnippet>1612</a>        <span class="kw">let </span>dat_data = std::fs::read(<span class="macro">concat!</span>(
+<a href=#1613 id=1613 data-nosnippet>1613</a>            <span class="macro">env!</span>(<span class="string">"CARGO_MANIFEST_DIR"</span>),
+<a href=#1614 id=1614 data-nosnippet>1614</a>            <span class="string">"/data/anlz/sweep/ANLZ0000.DAT"
+<a href=#1615 id=1615 data-nosnippet>1615</a>        </span>))
+<a href=#1616 id=1616 data-nosnippet>1616</a>        .unwrap();
+<a href=#1617 id=1617 data-nosnippet>1617</a>        <span class="kw">let </span>anlz = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(<span class="kw-2">&amp;</span>dat_data)).unwrap();
+<a href=#1618 id=1618 data-nosnippet>1618</a>
+<a href=#1619 id=1619 data-nosnippet>1619</a>        <span class="kw">let </span>preview = anlz
+<a href=#1620 id=1620 data-nosnippet>1620</a>            .sections
+<a href=#1621 id=1621 data-nosnippet>1621</a>            .iter()
+<a href=#1622 id=1622 data-nosnippet>1622</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
+<a href=#1623 id=1623 data-nosnippet>1623</a>                Content::WaveformPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
+<a href=#1624 id=1624 data-nosnippet>1624</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#1625 id=1625 data-nosnippet>1625</a>            })
+<a href=#1626 id=1626 data-nosnippet>1626</a>            .unwrap();
+<a href=#1627 id=1627 data-nosnippet>1627</a>        <span class="macro">assert_eq!</span>(preview.data.len(), <span class="number">400</span>);
+<a href=#1628 id=1628 data-nosnippet>1628</a>        <span class="macro">assert!</span>(preview.data.iter().any(|column| column.height() &gt; <span class="number">0</span>));
+<a href=#1629 id=1629 data-nosnippet>1629</a>
+<a href=#1630 id=1630 data-nosnippet>1630</a>        <span class="kw">let </span>tiny_preview = anlz
+<a href=#1631 id=1631 data-nosnippet>1631</a>            .sections
+<a href=#1632 id=1632 data-nosnippet>1632</a>            .iter()
+<a href=#1633 id=1633 data-nosnippet>1633</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
+<a href=#1634 id=1634 data-nosnippet>1634</a>                Content::TinyWaveformPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
+<a href=#1635 id=1635 data-nosnippet>1635</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#1636 id=1636 data-nosnippet>1636</a>            })
+<a href=#1637 id=1637 data-nosnippet>1637</a>            .unwrap();
+<a href=#1638 id=1638 data-nosnippet>1638</a>        <span class="macro">assert_eq!</span>(tiny_preview.data.len(), <span class="number">100</span>);
+<a href=#1639 id=1639 data-nosnippet>1639</a>        <span class="macro">assert!</span>(tiny_preview.data.iter().any(|column| column.height() &gt; <span class="number">0</span>));
+<a href=#1640 id=1640 data-nosnippet>1640</a>    }
+<a href=#1641 id=1641 data-nosnippet>1641</a>
+<a href=#1642 id=1642 data-nosnippet>1642</a>    <span class="doccomment">/// The .EXT file contains the RGB color preview (PWV4).
+<a href=#1643 id=1643 data-nosnippet>1643</a>    </span><span class="attr">#[test]
+<a href=#1644 id=1644 data-nosnippet>1644</a>    </span><span class="kw">fn </span>sweep_fixture_ext_rgb_preview_bands() {
+<a href=#1645 id=1645 data-nosnippet>1645</a>        <span class="kw">let </span>ext_data = std::fs::read(<span class="macro">concat!</span>(
+<a href=#1646 id=1646 data-nosnippet>1646</a>            <span class="macro">env!</span>(<span class="string">"CARGO_MANIFEST_DIR"</span>),
+<a href=#1647 id=1647 data-nosnippet>1647</a>            <span class="string">"/data/anlz/sweep/ANLZ0000.EXT"
+<a href=#1648 id=1648 data-nosnippet>1648</a>        </span>))
+<a href=#1649 id=1649 data-nosnippet>1649</a>        .unwrap();
+<a href=#1650 id=1650 data-nosnippet>1650</a>        <span class="kw">let </span>anlz = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(<span class="kw-2">&amp;</span>ext_data)).unwrap();
+<a href=#1651 id=1651 data-nosnippet>1651</a>        <span class="kw">let </span>rgb_preview = anlz
+<a href=#1652 id=1652 data-nosnippet>1652</a>            .sections
+<a href=#1653 id=1653 data-nosnippet>1653</a>            .iter()
+<a href=#1654 id=1654 data-nosnippet>1654</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
+<a href=#1655 id=1655 data-nosnippet>1655</a>                Content::WaveformColorPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
+<a href=#1656 id=1656 data-nosnippet>1656</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#1657 id=1657 data-nosnippet>1657</a>            })
+<a href=#1658 id=1658 data-nosnippet>1658</a>            .unwrap();
+<a href=#1659 id=1659 data-nosnippet>1659</a>        <span class="kw">let </span>rgb_columns = <span class="kw-2">&amp;</span>rgb_preview.data;
+<a href=#1660 id=1660 data-nosnippet>1660</a>        <span class="macro">assert_eq!</span>(rgb_columns.len(), <span class="number">1200</span>);
+<a href=#1661 id=1661 data-nosnippet>1661</a>        <span class="kw">for </span>(fraction, expected_band) <span class="kw">in </span>SWEEP_EXPECTATIONS {
+<a href=#1662 id=1662 data-nosnippet>1662</a>            <span class="kw">let </span>column = <span class="kw-2">&amp;</span>rgb_columns[(rgb_columns.len() <span class="kw">as </span>f32 * fraction) <span class="kw">as </span>usize];
+<a href=#1663 id=1663 data-nosnippet>1663</a>            assert_sweep_column_band(
+<a href=#1664 id=1664 data-nosnippet>1664</a>                fraction,
+<a href=#1665 id=1665 data-nosnippet>1665</a>                expected_band,
+<a href=#1666 id=1666 data-nosnippet>1666</a>                <span class="string">"PWV4"</span>,
+<a href=#1667 id=1667 data-nosnippet>1667</a>                u16::from(column.energy_bottom_third_freq),
+<a href=#1668 id=1668 data-nosnippet>1668</a>                u16::from(column.energy_mid_third_freq),
+<a href=#1669 id=1669 data-nosnippet>1669</a>                u16::from(column.energy_top_third_freq),
+<a href=#1670 id=1670 data-nosnippet>1670</a>            );
+<a href=#1671 id=1671 data-nosnippet>1671</a>        }
+<a href=#1672 id=1672 data-nosnippet>1672</a>    }
+<a href=#1673 id=1673 data-nosnippet>1673</a>
+<a href=#1674 id=1674 data-nosnippet>1674</a>    <span class="doccomment">/// The .2EX file contains the 3-band preview (PWV6).
+<a href=#1675 id=1675 data-nosnippet>1675</a>    </span><span class="attr">#[test]
+<a href=#1676 id=1676 data-nosnippet>1676</a>    </span><span class="kw">fn </span>sweep_fixture_2ex_three_band_preview_bands() {
+<a href=#1677 id=1677 data-nosnippet>1677</a>        <span class="kw">let </span>two_ex_data = std::fs::read(<span class="macro">concat!</span>(
+<a href=#1678 id=1678 data-nosnippet>1678</a>            <span class="macro">env!</span>(<span class="string">"CARGO_MANIFEST_DIR"</span>),
+<a href=#1679 id=1679 data-nosnippet>1679</a>            <span class="string">"/data/anlz/sweep/ANLZ0000.2EX"
+<a href=#1680 id=1680 data-nosnippet>1680</a>        </span>))
+<a href=#1681 id=1681 data-nosnippet>1681</a>        .unwrap();
+<a href=#1682 id=1682 data-nosnippet>1682</a>        <span class="kw">let </span>anlz = ANLZ::read(<span class="kw-2">&amp;mut </span>Cursor::new(<span class="kw-2">&amp;</span>two_ex_data)).unwrap();
+<a href=#1683 id=1683 data-nosnippet>1683</a>        <span class="kw">let </span>three_band_preview = anlz
+<a href=#1684 id=1684 data-nosnippet>1684</a>            .sections
+<a href=#1685 id=1685 data-nosnippet>1685</a>            .iter()
+<a href=#1686 id=1686 data-nosnippet>1686</a>            .find_map(|section| <span class="kw">match </span><span class="kw-2">&amp;</span>section.content {
+<a href=#1687 id=1687 data-nosnippet>1687</a>                Content::Waveform3BandPreview(preview) =&gt; <span class="prelude-val">Some</span>(preview),
+<a href=#1688 id=1688 data-nosnippet>1688</a>                <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#1689 id=1689 data-nosnippet>1689</a>            })
+<a href=#1690 id=1690 data-nosnippet>1690</a>            .unwrap();
+<a href=#1691 id=1691 data-nosnippet>1691</a>        <span class="kw">let </span>three_band_columns = <span class="kw-2">&amp;</span>three_band_preview.data;
+<a href=#1692 id=1692 data-nosnippet>1692</a>        <span class="macro">assert_eq!</span>(three_band_columns.len(), <span class="number">1200</span>);
+<a href=#1693 id=1693 data-nosnippet>1693</a>        <span class="kw">for </span>(fraction, expected_band) <span class="kw">in </span>SWEEP_EXPECTATIONS {
+<a href=#1694 id=1694 data-nosnippet>1694</a>            <span class="kw">let </span>column = <span class="kw-2">&amp;</span>three_band_columns[(three_band_columns.len() <span class="kw">as </span>f32 * fraction) <span class="kw">as </span>usize];
+<a href=#1695 id=1695 data-nosnippet>1695</a>            assert_sweep_column_band(
+<a href=#1696 id=1696 data-nosnippet>1696</a>                fraction,
+<a href=#1697 id=1697 data-nosnippet>1697</a>                expected_band,
+<a href=#1698 id=1698 data-nosnippet>1698</a>                <span class="string">"PWV6"</span>,
+<a href=#1699 id=1699 data-nosnippet>1699</a>                u16::from(column.energy_bottom_third_freq),
+<a href=#1700 id=1700 data-nosnippet>1700</a>                u16::from(column.energy_mid_third_freq),
+<a href=#1701 id=1701 data-nosnippet>1701</a>                u16::from(column.energy_top_third_freq),
+<a href=#1702 id=1702 data-nosnippet>1702</a>            );
+<a href=#1703 id=1703 data-nosnippet>1703</a>        }
+<a href=#1704 id=1704 data-nosnippet>1704</a>    }
+<a href=#1705 id=1705 data-nosnippet>1705</a>}
 </code></pre></div></section></main></body></html>
