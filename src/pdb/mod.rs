@@ -387,8 +387,7 @@ impl IndexPageHeader {
 #[binrw]
 #[derive(Debug, PartialEq, Eq, Clone)]
 #[cfg_attr(feature = "json", derive(Serialize))]
-#[br(little, import { page_size: u32 })]
-#[bw(little, import { page_size: u32 })]
+#[brw(little, import { page_size: u32 })]
 pub struct IndexPageContent {
     /// The header of the index page.
     #[br(assert(
@@ -491,11 +490,7 @@ pub enum PageContent {
     ),
     /// The page is an index page.
     #[br(pre_assert(header.page_flags.is_index_page()))]
-    Index(
-        #[br(args { page_size })]
-        #[bw(args { page_size })]
-        IndexPageContent,
-    ),
+    Index(#[brw(args { page_size })] IndexPageContent),
 }
 
 impl PageContent {
