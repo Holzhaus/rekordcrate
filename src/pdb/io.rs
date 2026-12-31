@@ -540,6 +540,12 @@ mod test {
     use std::fs::File;
     use std::io::Cursor;
 
+    #[test]
+    fn page_index_zero_is_an_error() {
+        let mut db = open_test_db_rw();
+        assert!(db.load_page(PageIndex(0)).is_err());
+    }
+
     fn open_test_db_rw() -> Database<Cursor<Vec<u8>>> {
         let bytes = include_bytes!("../../data/pdb/num_rows/export.pdb");
         Database::open(Cursor::new(bytes.to_vec()), DatabaseType::Plain).unwrap()
