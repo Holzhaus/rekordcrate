@@ -239,6 +239,7 @@ enum DeviceSQLStringImpl {
         header: u8,
 
         #[br(count = usize::from(header >> 1) - 1)]
+        #[br(assert(std::str::from_utf8(&content).is_ok(), "string is not valid UTF-8"))]
         content: Vec<u8>,
     },
     /// Regular long form strings, containing possibly different encodings
@@ -270,7 +271,11 @@ enum LongBody {
     #[br(pre_assert(flags == 0x90))]
     Isrc(#[brw(magic = 0x3u8)] binrw::NullString),
     #[br(pre_assert(flags == 0x40))]
-    Ascii(#[br(count = usize::from(len))] Vec<u8>),
+    Ascii(
+        #[br(count = usize::from(len))]
+        #[br(assert(std::str::from_utf8(&self_0).is_ok(), "string is not valid UTF-8"))]
+        Vec<u8>,
+    ),
     #[br(pre_assert(flags == 0x90))]
     #[br(pre_assert(len % 2 == 0))]
     Ucs2le(#[br(count = usize::from(len / 2))] Vec<u16>),
