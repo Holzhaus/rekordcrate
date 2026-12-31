@@ -37,6 +37,7 @@ use binrw::{
 use modular_bitfield::prelude::*;
 #[cfg(feature = "json")]
 use serde::{Serialize, Serializer};
+use std::io::SeekFrom;
 
 #[cfg(feature = "json")]
 fn serialize_null_wide_string<S>(nws: &NullWideString, serializer: S) -> Result<S::Ok, S::Error>
@@ -128,6 +129,24 @@ pub enum ContentKind {
     Unknown([u8; 4]),
 }
 
+/// Reads the total size of a section and checks that the file actually contains that much, so that
+/// the lengths derived from it can be trusted when allocating memory.
+#[binrw::parser(reader, endian)]
+fn parse_total_size() -> BinResult<u32> {
+    let total_size = u32::read_options(reader, endian, ())?;
+    let pos = reader.stream_position()?;
+    let end = reader.seek(SeekFrom::End(0))?;
+    reader.seek(SeekFrom::Start(pos))?;
+    // The 12 bytes of the header have been read already.
+    if u64::from(total_size.saturating_sub(12)) > end.saturating_sub(pos) {
+        return Err(binrw::Error::AssertFail {
+            pos,
+            message: format!("section size {total_size} exceeds the end of the file"),
+        });
+    }
+    Ok(total_size)
+}
+
 /// Header of a section that contains type and size information.
 #[binrw]
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -137,8 +156,10 @@ pub struct Header {
     /// Kind of content in this item.
     pub kind: ContentKind,
     /// Length of the header data (including `kind`, `size` and `total_size`).
+    #[br(assert(size >= 12))]
     pub size: u32,
     /// Length of the section (including the header).
+    #[br(parse_with = parse_total_size, assert(total_size >= size))]
     pub total_size: u32,
 }
 
