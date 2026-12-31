@@ -230,6 +230,7 @@ pub struct Header {
     /// Size of a single page in bytes.
     ///
     /// The byte offset of a page can be calculated by multiplying a page index with this value.
+    #[br(assert(page_size >= PageHeader::BINARY_SIZE + IndexPageHeader::BINARY_SIZE + 20))]
     pub page_size: u32,
     /// Number of tables.
     pub num_tables: u32,
