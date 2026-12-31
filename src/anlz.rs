@@ -320,8 +320,12 @@ impl BinRead for LenPrefixedWideString {
         if len == 0 {
             return Ok(Self(String::new()));
         }
-        let mut bytes = vec![0u8; len];
-        reader.read_exact(&mut bytes)?;
+        // Not allocated up front, because the length may be corrupt.
+        let mut bytes = Vec::new();
+        reader.by_ref().take(len as u64).read_to_end(&mut bytes)?;
+        if bytes.len() != len {
+            return Err(binrw::Error::Io(std::io::ErrorKind::UnexpectedEof.into()));
+        }
         let code_units: Vec<u16> = bytes
             .as_chunks::<2>()
             .0
@@ -1354,6 +1358,12 @@ mod tests {
         let fields = [6u32, 0x4000_0000, 0].map(u32::to_be_bytes).concat();
         let bytes = file_with(&section(b"PWV4", 24, 24, &fields));
         assert!(ANLZ::read(&mut Cursor::new(bytes)).is_err());
+    }
+
+    #[test]
+    fn overlong_wide_string_is_an_error() {
+        let mut reader = Cursor::new(u32::MAX.to_be_bytes());
+        assert!(LenPrefixedWideString::read_be(&mut reader).is_err());
     }
 
     #[test]
