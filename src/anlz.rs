@@ -995,7 +995,7 @@ pub struct WaveformDetail {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries)== header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Unknown field (apparently always `0x00960000`)
@@ -1026,7 +1026,7 @@ pub struct WaveformColorPreview {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Unknown field.
@@ -1053,7 +1053,7 @@ pub struct WaveformColorDetail {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Unknown field.
@@ -1083,7 +1083,7 @@ pub struct Waveform3BandPreview {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Waveform preview column data.
@@ -1108,7 +1108,7 @@ pub struct Waveform3BandDetail {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Unknown field (apparently always `0x00960000`)
