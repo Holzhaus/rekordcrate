@@ -320,8 +320,12 @@ impl BinRead for LenPrefixedWideString {
         if len == 0 {
             return Ok(Self(String::new()));
         }
-        let mut bytes = vec![0u8; len];
-        reader.read_exact(&mut bytes)?;
+        // Not allocated up front, because the length may be corrupt.
+        let mut bytes = Vec::new();
+        reader.by_ref().take(len as u64).read_to_end(&mut bytes)?;
+        if bytes.len() != len {
+            return Err(binrw::Error::Io(std::io::ErrorKind::UnexpectedEof.into()));
+        }
         let code_units: Vec<u16> = bytes
             .as_chunks::<2>()
             .0
