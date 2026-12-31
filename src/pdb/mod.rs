@@ -387,10 +387,14 @@ impl IndexPageHeader {
 #[binrw]
 #[derive(Debug, PartialEq, Eq, Clone)]
 #[cfg_attr(feature = "json", derive(Serialize))]
-#[br(little)]
+#[br(little, import { page_size: u32 })]
 #[bw(little, import { page_size: u32 })]
 pub struct IndexPageContent {
     /// The header of the index page.
+    #[br(assert(
+        usize::from(header.num_entries) <= Self::total_entries(page_size),
+        "too many entries for an index page"
+    ))]
     pub header: IndexPageHeader,
 
     /// The index entries.
@@ -487,7 +491,11 @@ pub enum PageContent {
     ),
     /// The page is an index page.
     #[br(pre_assert(header.page_flags.is_index_page()))]
-    Index(#[bw(args { page_size })] IndexPageContent),
+    Index(
+        #[br(args { page_size })]
+        #[bw(args { page_size })]
+        IndexPageContent,
+    ),
 }
 
 impl PageContent {
