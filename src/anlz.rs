@@ -995,7 +995,7 @@ pub struct WaveformDetail {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries)== header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Unknown field (apparently always `0x00960000`)
@@ -1026,7 +1026,7 @@ pub struct WaveformColorPreview {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Unknown field.
@@ -1053,7 +1053,7 @@ pub struct WaveformColorDetail {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Unknown field.
@@ -1083,7 +1083,7 @@ pub struct Waveform3BandPreview {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Waveform preview column data.
@@ -1108,7 +1108,7 @@ pub struct Waveform3BandDetail {
     /// Number of entries in this section.
     #[br(temp)]
     #[bw(calc = data.len() as u32)]
-    #[br(assert((len_entry_bytes * len_entries) == header.content_size()))]
+    #[br(assert(len_entry_bytes.checked_mul(len_entries) == Some(header.content_size())))]
     #[cfg_attr(feature = "json", serde(skip))]
     len_entries: u32,
     /// Unknown field (apparently always `0x00960000`)
@@ -1339,6 +1339,22 @@ mod tests {
     use super::*;
     use crate::util::testing::test_roundtrip;
     use std::io::Cursor;
+
+    fn section(kind: &[u8; 4], size: u32, total_size: u32, rest: &[u8]) -> Vec<u8> {
+        [kind, &size.to_be_bytes(), &total_size.to_be_bytes(), rest].concat()
+    }
+
+    fn file_with(section: &[u8]) -> Vec<u8> {
+        let total_size = 12 + section.len() as u32;
+        self::section(b"PMAI", 12, total_size, section)
+    }
+
+    #[test]
+    fn overflowing_entry_count_is_an_error() {
+        let fields = [6u32, 0x4000_0000, 0].map(u32::to_be_bytes).concat();
+        let bytes = file_with(&section(b"PWV4", 24, 24, &fields));
+        assert!(ANLZ::read(&mut Cursor::new(bytes)).is_err());
+    }
 
     #[test]
     fn extended_cue_empty_comment_roundtrip() {
