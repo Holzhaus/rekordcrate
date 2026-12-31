@@ -32,6 +32,18 @@ use offset_array::{OffsetArrayContainer, OffsetArrayItems};
 mod test_roundtrip;
 
 #[cfg(test)]
+mod test_corrupt {
+    use super::*;
+
+    #[test]
+    fn index_entry_with_invalid_page_index_is_an_error() {
+        use binrw::io::Cursor;
+        let bytes = 0xFFFF_FFF0u32.to_le_bytes();
+        assert!(IndexEntry::read(&mut Cursor::new(bytes)).is_err());
+    }
+}
+
+#[cfg(test)]
 mod test_modification;
 
 use std::collections::BTreeMap;
@@ -262,7 +274,14 @@ impl Header {
 #[derive(PartialEq, Eq, Clone, Copy)]
 #[cfg_attr(feature = "json", derive(Serialize))]
 #[brw(little)]
-pub struct IndexEntry(u32);
+pub struct IndexEntry(
+    // The page index of empty entries is out of range on purpose.
+    #[br(assert(
+        self_0 == IndexEntry::empty().0 || PageIndex::try_from(self_0 >> 3).is_ok(),
+        "invalid page index in index entry"
+    ))]
+    u32,
+);
 
 impl IndexEntry {
     /// Size of the index entry in bytes.
