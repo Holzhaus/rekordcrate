@@ -545,6 +545,20 @@ mod test {
         assert!(db.load_page(PageIndex(0)).is_err());
     }
 
+    #[test]
+    fn page_of_another_type_is_an_error() {
+        let mut db = open_test_db_rw();
+        // Let the tracks table point to the pages of the artists table.
+        let tables = &mut db.content.header.tables;
+        let artists = PageType::Plain(PlainPageType::Artists);
+        let artists = tables.iter().find(|t| t.page_type == artists).unwrap();
+        let (first_page, last_page) = (artists.first_page, artists.last_page);
+        let tracks = PageType::Plain(PlainPageType::Tracks);
+        let tracks = tables.iter_mut().find(|t| t.page_type == tracks).unwrap();
+        (tracks.first_page, tracks.last_page) = (first_page, last_page);
+        assert!(db.iter_rows::<Track>().unwrap().count().is_err());
+    }
+
     fn open_test_db_rw() -> Database<Cursor<Vec<u8>>> {
         let bytes = include_bytes!("../../data/pdb/num_rows/export.pdb");
         Database::open(Cursor::new(bytes.to_vec()), DatabaseType::Plain).unwrap()
