@@ -15,7 +15,7 @@ use rekordcrate::setting::{Setting, SettingType};
 use rekordcrate::{anlz::ANLZ, util::TableIndex};
 #[cfg(feature = "json")]
 use serde::Serialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::fs::File;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -229,6 +229,34 @@ fn list_playlists(path: &Path) -> rekordcrate::Result<()> {
     Ok(())
 }
 
+/// Turns a name from the database into a single path component. Such names are untrusted and could
+/// otherwise point outside of the output directory.
+fn sanitize_file_name(name: &str) -> String {
+    // Windows treats `C:name` as relative to another drive.
+    let name = name.replace(
+        |c| matches!(c, '/' | '\\' | '\0') || (cfg!(windows) && c == ':'),
+        "_",
+    );
+    match name.as_str() {
+        "" | "." | ".." => "_".to_string(),
+        _ => name,
+    }
+}
+
+/// Appends a number to the name if this export already used the path, so that nothing gets
+/// overwritten or merged.
+fn unique_path(dir: &Path, name: &str, extension: &str, used: &mut HashSet<String>) -> PathBuf {
+    let name = sanitize_file_name(name);
+    let mut path = dir.join(format!("{name}{extension}"));
+    let mut number = 2;
+    // Compared in lowercase because many file systems ignore case.
+    while !used.insert(path.to_string_lossy().to_lowercase()) {
+        path = dir.join(format!("{name} ({number}){extension}"));
+        number += 1;
+    }
+    path
+}
+
 fn export_playlists(path: &Path, output_dir: &Path) -> rekordcrate::Result<()> {
     use rekordcrate::device::{Playlist, PlaylistNode};
     use rekordcrate::DeviceExport;
@@ -248,37 +276,51 @@ fn export_playlists(path: &Path, output_dir: &Path) -> rekordcrate::Result<()> {
     fn walk_tree(
         node: PlaylistNode,
         path: &Path,
-        visit: &mut impl FnMut(Playlist, &Path) -> rekordcrate::Result<()>,
+        used: &mut HashSet<String>,
+        visit: &mut impl FnMut(Playlist, PathBuf) -> rekordcrate::Result<()>,
     ) -> rekordcrate::Result<()> {
         match node {
-            PlaylistNode::Folder(folder) => folder
-                .children
-                .into_iter()
-                .try_for_each(|child| walk_tree(child, &path.join(&folder.name), visit)),
-            PlaylistNode::Playlist(playlist) => visit(playlist, path),
+            PlaylistNode::Folder(folder) => {
+                let path = unique_path(path, &folder.name, "", used);
+                folder
+                    .children
+                    .into_iter()
+                    .try_for_each(|child| walk_tree(child, &path, used, visit))
+            }
+            PlaylistNode::Playlist(playlist) => {
+                let playlist_path = unique_path(path, &playlist.name, ".m3u", used);
+                visit(playlist, playlist_path)
+            }
         }
     }
 
+    let mut used = HashSet::new();
     playlists.into_iter().try_for_each(|node| {
-        walk_tree(node, output_dir, &mut |playlist, path| {
-            std::fs::create_dir_all(path)?;
-            let playlist_path = path.join(format!("{}.m3u", playlist.name));
+        walk_tree(
+            node,
+            output_dir,
+            &mut used,
+            &mut |playlist, playlist_path| {
+                if let Some(parent) = playlist_path.parent() {
+                    std::fs::create_dir_all(parent)?;
+                }
 
-            println!("{}", playlist_path.display());
-            let mut file = File::create(playlist_path)?;
-            let entries = export.playlist_tracks(playlist.id)?;
-            for track in entries.iter().filter_map(|track_id| tracks.get(track_id)) {
-                writeln!(
-                    &mut file,
-                    "{}",
-                    export_path
-                        .canonicalize()?
-                        .join(track.strip_prefix('/').unwrap_or(track))
-                        .display(),
-                )?;
-            }
-            Ok(())
-        })
+                println!("{}", playlist_path.display());
+                let mut file = File::create(playlist_path)?;
+                let entries = export.playlist_tracks(playlist.id)?;
+                for track in entries.iter().filter_map(|track_id| tracks.get(track_id)) {
+                    writeln!(
+                        &mut file,
+                        "{}",
+                        export_path
+                            .canonicalize()?
+                            .join(track.strip_prefix('/').unwrap_or(track))
+                            .display(),
+                    )?;
+                }
+                Ok(())
+            },
+        )
     })?;
 
     Ok(())
@@ -535,5 +577,97 @@ fn main() -> ExitCode {
             eprintln!("{err}");
             ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rekordcrate::DeviceExport;
+    use std::fs;
+
+    fn files_below(dir: &Path) -> Vec<PathBuf> {
+        let mut files = Vec::new();
+        for entry in fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                files.extend(files_below(&path));
+            } else {
+                files.push(path);
+            }
+        }
+        files.sort();
+        files
+    }
+
+    #[test]
+    fn identical_names_are_numbered() {
+        let dir =
+            std::env::temp_dir().join(format!("rekordcrate-cli-names-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let export_dir = dir.join("export");
+        let output_dir = dir.join("output");
+
+        let mut export = DeviceExport::create(&export_dir).unwrap();
+        let root = PlaylistTreeNodeId::root();
+        for name in ["AC/DC", "AC_DC", "ac_dc", "AC_DC (2)"] {
+            export.create_playlist(name, root).unwrap();
+        }
+        for _ in 0..2 {
+            let folder = export.create_playlist_folder("Folder", root).unwrap();
+            export.create_playlist("Playlist", folder).unwrap();
+        }
+        export.save().unwrap();
+
+        let mut expected = [
+            "AC_DC.m3u",
+            "AC_DC (2).m3u",
+            "ac_dc (3).m3u",
+            "AC_DC (2) (2).m3u",
+            "Folder/Playlist.m3u",
+            "Folder (2)/Playlist.m3u",
+        ]
+        .map(|path| output_dir.join(path));
+        expected.sort();
+
+        // A second run overwrites the files of the first instead of numbering them again.
+        for _ in 0..2 {
+            export_playlists(&export_dir, &output_dir).unwrap();
+            assert_eq!(files_below(&output_dir), expected);
+        }
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn exported_playlists_stay_inside_output_dir() {
+        let dir = std::env::temp_dir().join(format!(
+            "rekordcrate-cli-traversal-test-{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&dir);
+        let export_dir = dir.join("export");
+        let output_dir = dir.join("nested").join("output");
+
+        let mut export = DeviceExport::create(&export_dir).unwrap();
+        let root = PlaylistTreeNodeId::root();
+        let folder = export.create_playlist_folder("..", root).unwrap();
+        export.create_playlist("../escaped", folder).unwrap();
+        export.create_playlist("AC/DC", root).unwrap();
+        let absolute = dir.join("absolute");
+        export
+            .create_playlist(absolute.to_str().unwrap(), root)
+            .unwrap();
+        export.save().unwrap();
+
+        export_playlists(&export_dir, &output_dir).unwrap();
+
+        let outside: Vec<_> = files_below(&dir)
+            .into_iter()
+            .filter(|path| !path.starts_with(&export_dir) && !path.starts_with(&output_dir))
+            .collect();
+        assert_eq!(outside, Vec::<PathBuf>::new());
+        assert!(output_dir.join("_").join(".._escaped.m3u").is_file());
+        assert!(output_dir.join("AC_DC.m3u").is_file());
+        fs::remove_dir_all(&dir).unwrap();
     }
 }
