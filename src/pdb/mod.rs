@@ -230,6 +230,7 @@ pub struct Header {
     /// Size of a single page in bytes.
     ///
     /// The byte offset of a page can be calculated by multiplying a page index with this value.
+    #[br(assert(page_size >= PageHeader::BINARY_SIZE + IndexPageHeader::BINARY_SIZE + 20))]
     pub page_size: u32,
     /// Number of tables.
     pub num_tables: u32,
@@ -386,10 +387,13 @@ impl IndexPageHeader {
 #[binrw]
 #[derive(Debug, PartialEq, Eq, Clone)]
 #[cfg_attr(feature = "json", derive(Serialize))]
-#[br(little)]
-#[bw(little, import { page_size: u32 })]
+#[brw(little, import { page_size: u32 })]
 pub struct IndexPageContent {
     /// The header of the index page.
+    #[br(assert(
+        usize::from(header.num_entries) <= Self::total_entries(page_size),
+        "too many entries for an index page"
+    ))]
     pub header: IndexPageHeader,
 
     /// The index entries.
@@ -486,7 +490,7 @@ pub enum PageContent {
     ),
     /// The page is an index page.
     #[br(pre_assert(header.page_flags.is_index_page()))]
-    Index(#[bw(args { page_size })] IndexPageContent),
+    Index(#[brw(args { page_size })] IndexPageContent),
 }
 
 impl PageContent {

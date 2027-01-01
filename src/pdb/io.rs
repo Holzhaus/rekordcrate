@@ -37,6 +37,27 @@ use binrw::{binrw, io::SeekFrom, BinRead, BinResult, BinWrite, Endian};
 use fallible_iterator::{FallibleIterator, IteratorExt};
 use std::io::{Read, Seek, Write};
 
+/// Real exports declare a few more pages than the file contains. This limits how many, so that a
+/// corrupt header cannot make us allocate gigabytes of memory.
+const MAX_PAGES_PAST_END: u64 = 0x1_0000;
+
+/// Assumes that the database starts at the beginning of the stream and spans all of it. The current
+/// reader position does not matter, because the pages are only loaded later.
+#[binrw::parser(reader)]
+fn parse_pages(next_unused_page: PageIndex, page_size: u32) -> BinResult<Vec<LazyPage>> {
+    let pos = reader.stream_position()?;
+    let file_pages = reader.seek(SeekFrom::End(0))? / u64::from(page_size);
+    reader.seek(SeekFrom::Start(pos))?;
+    let num_pages = next_unused_page.0.saturating_sub(1);
+    if u64::from(num_pages) > file_pages + MAX_PAGES_PAST_END {
+        return Err(binrw::Error::AssertFail {
+            pos,
+            message: format!("page count {num_pages} is too large for the file size"),
+        });
+    }
+    Ok(vec![LazyPage::NotLoaded; num_pages as usize])
+}
+
 /// A lazily loaded PDB database.
 #[binrw]
 #[brw(little)]
@@ -48,7 +69,7 @@ struct LazyDatabase {
     #[bw(pad_size_to = header.page_size as usize)]
     header: Header,
     /// The pages of the database, initially not loaded.
-    #[br(calc = vec![LazyPage::NotLoaded; header.next_unused_page.0.saturating_sub(1) as usize])]
+    #[br(parse_with = parse_pages, args(header.next_unused_page, header.page_size))]
     #[bw(args(header.page_size))]
     pages: Vec<LazyPage>,
 }
@@ -559,6 +580,31 @@ mod test {
         let tracks = tables.iter_mut().find(|t| t.page_type == tracks).unwrap();
         (tracks.first_page, tracks.last_page) = (first_page, last_page);
         assert!(db.iter_rows::<Track>().unwrap().count().is_err());
+    }
+
+    const PLAIN_DB: &[u8] = include_bytes!("../../data/pdb/num_rows/export.pdb");
+
+    fn open_patched(offset: usize, value: u32) -> RekordcrateResult<Database<Cursor<Vec<u8>>>> {
+        let mut bytes = PLAIN_DB.to_vec();
+        bytes[offset..offset + 4].copy_from_slice(&value.to_le_bytes());
+        Database::open_non_persistent(Cursor::new(bytes), DatabaseType::Plain)
+    }
+
+    #[test]
+    fn too_small_page_size_is_an_error() {
+        assert!(open_patched(4, 0).is_err());
+    }
+
+    #[test]
+    fn excessive_page_count_is_an_error() {
+        assert!(open_patched(12, u32::MAX).is_err());
+    }
+
+    #[test]
+    fn overfull_index_page_is_an_error() {
+        // The entry count of the first index page: page 1, page header, 24 bytes into its header.
+        let mut db = open_patched(4096 + 32 + 24, 0xFFFF).unwrap();
+        assert!(db.load_page(PageIndex(1)).is_err());
     }
 
     fn open_test_db_rw() -> Database<Cursor<Vec<u8>>> {
