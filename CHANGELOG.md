@@ -4,6 +4,51 @@ All notable changes to this project will be documented in this file.
 
 ## [unreleased]
 
+## [0.4.1](https://github.com/Holzhaus/rekordcrate/compare/v0.4.0...v0.4.1) - 2027-01-01
+
+### Bug Fixes
+
+- *(anlz)* reject overflowing entry counts
+- *(anlz)* don't preallocate corrupt string lengths
+- *(pdb)* reject too short string lengths
+- *(pdb)* reject invalid page indices in index entries
+- *(pdb)* return an error for page index zero
+- *(pdb)* return an error for unexpected row types
+- *(pdb)* reject too small page sizes
+- *(pdb)* reject page counts far beyond the file size
+- *(pdb)* reject overfull index pages
+- *(pdb)* reject strings with invalid UTF-8
+- *(anlz)* reject impossible section sizes
+- *(pdb)* reject non-ASCII bytes in ASCII strings
+
+### Dependencies
+
+- *(deps)* update rust crate thiserror to v2.0.25 ([#337](https://github.com/Holzhaus/rekordcrate/pull/337))
+- *(deps)* update rust crate thiserror to v2.0.27 ([#338](https://github.com/Holzhaus/rekordcrate/pull/338))
+
+### Documentation
+
+- *(readme)* fix typos and demo export path
+- *(pdb)* document stream assumptions of page parser
+
+### Refactor
+
+- *(pdb)* merge duplicate index page attributes
+
+### Testing
+
+- *(anlz)* cover overflowing entry counts
+- *(anlz)* cover oversized string lengths
+- *(pdb)* cover too short string lengths
+- *(pdb)* cover invalid page indices in index entries
+- *(pdb)* cover page index zero
+- *(pdb)* cover unexpected row types
+- *(pdb)* cover too small page sizes
+- *(pdb)* cover excessive page counts
+- *(pdb)* cover overfull index pages
+- *(pdb)* cover strings with invalid UTF-8
+- *(anlz)* cover impossible section sizes
+
 ## [0.4.0](https://github.com/Holzhaus/rekordcrate/compare/v0.3.0...v0.4.0) - 2026-12-24
 
 ### Bug Fixes
